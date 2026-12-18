@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Shashi Digital Studio — wedding, candid, pre-wedding, birthday and family photography. Capturing Moments, Creating Memories.">
+  <title>Shashi Digital Studio | Capturing Moments, Creating Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#121212;--text:#f5f1e9;--muted:#aaa49a;--gold:#c7a66a;--line:#29251e;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.eyebrow{color:var(--gold);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700}.serif{font-family:"Playfair Display",serif}.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:34px}.section-head h2{font:600 clamp(2.2rem,5vw,3.8rem)/1.08 "Playfair Display",serif;margin:10px 0 0}.section-head p{color:var(--muted);max-width:390px;line-height:1.7;margin:0}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid #ffffff20}.nav{height:84px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.brand-logo{width:190px;height:auto;max-height:62px;object-fit:contain;filter:drop-shadow(0 2px 8px #0008)}.brand-name{font:600 1.05rem "Playfair Display",serif;letter-spacing:.06em}.brand-name small{display:block;font:500 .58rem "DM Sans",sans-serif;letter-spacing:.28em;color:var(--gold);margin-top:4px}.nav-links{display:flex;gap:28px;color:#eee;font-size:.83rem}.nav-links a:hover{color:var(--gold)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border:1px solid var(--gold);color:var(--text);font-size:.8rem;letter-spacing:.06em;transition:.25s}.nav-cta:hover,.btn:hover{background:var(--gold);color:#111}.menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+    .hero{min-height:760px;height:100svh;max-height:950px;position:relative;display:flex;align-items:center;background:radial-gradient(ellipse at 78% 42%,#332719 0%,#15110d 28%,#090909 68%)}.hero-content{padding-top:70px;max-width:720px}.hero h1{font:600 clamp(3.5rem,8vw,7.2rem)/.98 "Playfair Display",serif;margin:18px 0 22px;letter-spacing:-.035em}.hero h1 span{color:var(--gold);font-style:italic}.hero p{max-width:490px;color:#d0cbc2;line-height:1.8;font-size:1rem}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn.fill{background:var(--gold);color:#111}.hero-note{position:absolute;bottom:36px;right:max(22px,calc((100% - var(--max))/2));color:#ddd;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;writing-mode:vertical-rl}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.intro-image{height:540px;position:relative;isolation:isolate}.intro-image img{object-position:center 28%;border-radius:2px;box-shadow:0 20px 55px #0008}.intro-image:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid #c7a66a88;z-index:-1}.intro-image:after{content:"SHASHI · PHOTOGRAPHER";position:absolute;bottom:18px;left:18px;right:auto;top:auto;background:#090909d9;color:var(--gold);padding:10px 14px;font-size:.68rem;letter-spacing:.16em;z-index:1}.intro-image:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:-1}.intro-copy h2{font:600 clamp(2.4rem,5vw,4.4rem)/1.08 "Playfair Display",serif;margin:14px 0 20px}.intro-copy p{color:var(--muted);line-height:1.9}.signature{font:italic 1.5rem "Playfair Display",serif;color:var(--gold);margin-top:28px}.intro-copy .role{color:var(--gold);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;margin:0 0 18px}.intro-image img{animation:portraitFloat 7s ease-in-out infinite}@keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+    .services{background:#0f0f0f}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.service{background:#0f0f0f;padding:30px;min-height:190px;transition:.25s}.service:hover{background:#17140f}.service-no{color:var(--gold);font-size:.72rem;letter-spacing:.15em}.service h3{font:500 1.55rem "Playfair Display",serif;margin:24px 0 9px}.service p{color:var(--muted);font-size:.87rem;line-height:1.65;margin:0}
+    .portfolio-note{min-height:280px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:44px;border:1px solid var(--line);background:linear-gradient(120deg,#17130e,#0d0d0d)}.portfolio-mark{font:600 2rem "Playfair Display",serif;color:var(--gold);border:1px solid #c7a66a66;padding:12px 18px;margin-bottom:20px}.portfolio-note h3{font:500 clamp(1.7rem,4vw,2.5rem) "Playfair Display",serif;margin:0 0 12px}.portfolio-note p{max-width:650px;color:var(--muted);line-height:1.8;margin:0 0 24px}.gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-auto-rows:230px;gap:14px}.gallery-item{position:relative;overflow:hidden;background:#1b1b1b}.gallery-item:first-child{grid-row:span 2}.gallery-item img{transition:transform .7s}.gallery-item:hover img{transform:scale(1.05)}.gallery-item:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000b)}.gallery-label{position:absolute;z-index:1;bottom:20px;left:20px;font:1.3rem "Playfair Display",serif}
+    .statement{background:#15120d;text-align:center;padding:90px 20px}.statement h2{font:500 clamp(2.1rem,5vw,4rem)/1.2 "Playfair Display",serif;max-width:850px;margin:16px auto}.statement h2 span{color:var(--gold);font-style:italic}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.contact-copy h2{font:600 clamp(2.5rem,5vw,4.4rem)/1.08 "Playfair Display",serif;margin:12px 0 20px}.contact-copy p{color:var(--muted);line-height:1.8}.contact-details{margin-top:30px;display:grid;gap:14px;color:#ddd}.contact-details b{color:var(--gold);font-weight:500;margin-right:10px}.contact-card{background:var(--panel);border:1px solid var(--line);padding:30px}.contact-card label{display:block;color:var(--muted);font-size:.75rem;margin:0 0 8px}.contact-card input,.contact-card select,.contact-card textarea{width:100%;padding:13px 14px;margin-bottom:18px;background:#090909;border:1px solid #37322a;color:white;outline:none;font:inherit}.contact-card textarea{min-height:110px;resize:vertical}.contact-card input:focus,.contact-card textarea:focus,.contact-card select:focus{border-color:var(--gold)}.contact-card button{width:100%;cursor:pointer;background:var(--gold);color:#111;border:0;padding:15px;font-weight:700;letter-spacing:.04em}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.78rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.gold{color:var(--gold)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+    @media(max-width:800px){.nav-links,.nav-cta{display:none}.menu{display:block}.nav-links.open{display:flex;position:absolute;top:83px;left:0;width:100%;padding:22px;background:#090909;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}.hero{min-height:700px;background-position:58% center}.hero h1{font-size:clamp(3.2rem,14vw,5.4rem)}.section{padding:75px 0}.section-head{display:block}.section-head p{margin-top:18px}.intro-grid,.contact-grid{grid-template-columns:1fr;gap:42px}.intro-image{height:420px;margin-right:15px}.service-grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:190px}.gallery-item:first-child{grid-row:span 2}.gallery-item:last-child{grid-column:span 2}.hero-note{display:none}}
+    @media(max-width:480px){.wrap{width:min(100% - 32px,var(--max))}.service-grid{grid-template-columns:1fr}.service{min-height:150px}.gallery{grid-auto-rows:160px;gap:8px}.gallery-label{left:12px;bottom:13px;font-size:1.05rem}.contact-card{padding:20px}.brand-logo{width:158px;max-height:54px}.brand-name{font-size:.92rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Shashi Digital Studio home"><img class="brand-logo" src="images/shashi-digital-studio-logo.png" alt="Shashi Digital Studio logo"></a>
+    <nav class="nav-links" id="navLinks"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
+    <a class="nav-cta" href="#contact">BOOK A SESSION</a>
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home"><div class="wrap hero-content">
+    <div class="eyebrow">Photography • Films • Memories</div>
+    <h1>Every moment.<br><span>Forever.</span></h1>
+    <p>Thoughtful photography for the moments that matter most. We turn your celebrations, emotions and little details into memories you can revisit for a lifetime.</p>
+    <div class="hero-actions"><a class="btn fill" href="#portfolio">EXPLORE OUR WORK</a><a class="btn" href="#contact">BOOK YOUR DATE</a></div>
+  </div><div class="hero-note">Capturing Moments, Creating Memories</div></section>
+
+  <section class="section" id="about"><div class="wrap intro-grid">
+    <div class="intro-image reveal"><img src="images/shashi-photographer.webp" alt="Shashi, photographer at Shashi Digital Studio" loading="lazy"></div>
+    <div class="intro-copy reveal"><div class="eyebrow">Meet the photographer</div><h2>Hi, I’m <span class="gold">Shashi.</span></h2><div class="role">Photographer · Visual Storyteller</div><p>I’m the photographer behind Shashi Digital Studio. I love capturing real emotions, meaningful details and the little moments that make every celebration unique.</p><p>My work includes wedding photography, candid moments, pre-wedding portraits, birthdays, family celebrations and photo films. I focus on natural expressions, thoughtful composition and photographs that help you relive your memories for years to come.</p><p>Every assignment is a chance to tell a story with care, creativity and a personal touch.</p><div class="signature">Shashi <span style="font:500 .72rem DM Sans,sans-serif;letter-spacing:.14em">— FOUNDER & PHOTOGRAPHER</span></div></div>
+  </div></section>
+
+  <section class="section services" id="services"><div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow">What we capture</div><h2>Our Services</h2></div><p>From once-in-a-lifetime celebrations to the everyday milestones worth remembering.</p></div>
+    <div class="service-grid reveal">
+      <article class="service"><span class="service-no">01 / WEDDINGS</span><h3>Wedding Photography</h3><p>Honest emotions, beautiful traditions and every important detail.</p></article>
+      <article class="service"><span class="service-no">02 / CANDID</span><h3>Candid Photography</h3><p>Unposed moments and genuine expressions, captured naturally.</p></article>
+      <article class="service"><span class="service-no">03 / PRE-WEDDING</span><h3>Pre-Wedding Shoots</h3><p>Personal stories, thoughtful locations and cinematic portraits.</p></article>
+      <article class="service"><span class="service-no">04 / CELEBRATIONS</span><h3>Birthday & Events</h3><p>Colorful celebrations and memories with family and friends.</p></article>
+      <article class="service"><span class="service-no">05 / LITTLE ONES</span><h3>Baby Photography</h3><p>Gentle, joyful portraits of your little one's milestones.</p></article>
+      <article class="service"><span class="service-no">06 / FILMS</span><h3>Photo & Video</h3><p>Beautifully crafted coverage for the moments you want to relive.</p></article>
+    </div>
+  </div></section>
+
+  <section class="section" id="portfolio"><div class="wrap">
+    <div class="section-head reveal"><div><div class="eyebrow">Selected frames</div><h2>Our Portfolio</h2></div><p>A glimpse into the celebrations, connections and stories we love to document.</p></div>
+    <div class="portfolio-note reveal">
+      <div class="portfolio-mark">SD</div>
+      <h3>Your moments. Our original frames.</h3>
+      <p>This portfolio will feature photographs captured by Shashi Digital Studio. Original wedding, candid, portrait and event photographs can be added here as you share them.</p>
+      <a class="btn" href="#contact">ENQUIRE ABOUT A SHOOT</a>
+    </div>
+  </div></section>
+
+  <section class="statement"><div class="eyebrow">The art of remembering</div><h2>“A photograph is the pause button of <span>life.</span>”</h2><div class="gold">SHASHI DIGITAL STUDIO</div></section>
+
+  <section class="section" id="contact"><div class="wrap contact-grid">
+    <div class="contact-copy reveal"><div class="eyebrow">Let's create something beautiful</div><h2>Tell us about your <span class="gold">day.</span></h2><p>Have a wedding, celebration or special moment coming up? Send us a message and let's talk about capturing it.</p>
+      <div class="contact-details"><div><b>PHONE</b><span id="phoneText">7386144866</span></div><div><b>WHATSAPP</b><span>Booking enquiries welcome</span></div><div><b>STUDIO LOCATION</b><a class="gold" href="https://maps.app.goo.gl/kcpdzSB7PsQdaj2M6" target="_blank" rel="noopener noreferrer">View Shashi Digital Studio on Google Maps ↗</a></div></div>
+    </div>
+    <form class="contact-card reveal" id="bookingForm">
+      <label for="name">YOUR NAME</label><input id="name" name="name" placeholder="Enter your name" required>
+      <label for="phone">PHONE NUMBER</label><input id="phone" name="phone" type="tel" placeholder="Your contact number" required>
+      <label for="service">WHAT DO YOU NEED?</label><select id="service" name="service"><option>Wedding Photography</option><option>Candid Photography</option><option>Pre-Wedding Shoot</option><option>Birthday / Event</option><option>Baby Photography</option><option>Photo & Video</option></select>
+      <label for="message">YOUR MESSAGE</label><textarea id="message" name="message" placeholder="Tell us your event date and details"></textarea>
+      <button type="submit">SEND BOOKING ENQUIRY ON WHATSAPP ↗</button>
+      <p style="font-size:.72rem;color:var(--muted);line-height:1.5;margin:13px 0 0">Your enquiry will open directly in WhatsApp to 7386144866.</p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="wrap footer-row"><span>© <span id="year"></span> SHASHI DIGITAL STUDIO. All rights reserved.</span><span>Capturing Moments, <span class="gold">Creating Memories.</span></span></div></footer>
+<script>
+  // WhatsApp contact number for Shashi Digital Studio (India country code included).
+  const WHATSAPP_NUMBER = "917386144866";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  document.getElementById("bookingForm").addEventListener("submit", event => {
+    event.preventDefault();
+    if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
+      alert("Please add your 10-digit WhatsApp number with country code in the WHATSAPP_NUMBER setting in index.html.");
+      return;
+    }
+    const data = new FormData(event.currentTarget);
+    const message = `Hello Shashi Digital Studio!%0AName: ${encodeURIComponent(data.get("name"))}%0APhone: ${encodeURIComponent(data.get("phone"))}%0AService: ${encodeURIComponent(data.get("service"))}%0AMessage: ${encodeURIComponent(data.get("message") || "Please contact me.")}`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
