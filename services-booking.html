@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0b"><title>Services & Booking | Shashi Digital Studio</title><style>
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Services & Booking | Shashi Digital Studio</title>
+<style>
 :root{--bg:#0b0b0b;--panel:#151515;--gold:#c9a45c;--cream:#f5f0e6;--muted:#b8b1a3}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
 a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
@@ -18,20 +26,125 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
 .float-actions{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;gap:9px}.float-actions a{border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;box-shadow:0 5px 20px #0008}.call{background:var(--gold);color:#111}.wa{background:#188b50;color:#fff}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
 @media(max-width:760px){.nav{align-items:flex-start;padding:10px 0;flex-direction:column}.brand img{width:42px;height:42px}nav{gap:12px}nav a{font-size:10px}.two,.cards,.contact-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:190px}main{padding-top:110px}.hero{min-height:65vh}section{padding:60px 0}}
-</style></head><body><header><div class="wrap nav"><a class="brand" href="index.html"><img src="shashi-digital-studio-logo.png" alt="Shashi Digital Studio logo"><span>SHASHI DIGITAL STUDIO</span></a><nav><a href="index.html">HOME</a><a href="portfolio.html">PORTFOLIO</a><a href="services-booking.html">SERVICES &amp; BOOKING</a><a href="contact.html">CONTACT US</a></nav></div></header><main>
-<section><div class="wrap"><div class="reveal"><div class="eyebrow">WHAT WE DO</div><h2>Our Services</h2><p class="muted">Photography for the moments you want to remember.</p></div><div class="cards">
+
+/* NEXT PAGE BUTTON */
+.next-page-wrap{
+text-align:center;
+padding:55px 20px;
+background:#090909;
+border-top:1px solid #c9a45c;
+}
+.next-page-wrap p{
+color:#c9a45c;
+letter-spacing:3px;
+font-size:11px;
+}
+.next-page-wrap h2{
+font-size:clamp(25px,4vw,38px);
+margin-bottom:18px;
+}
+.next-page-button{
+display:inline-block;
+margin-top:15px;
+padding:15px 30px;
+background:#c9a45c;
+color:#090909;
+font-size:13px;
+font-weight:bold;
+letter-spacing:1px;
+text-decoration:none;
+transition:.25s;
+}
+.next-page-button:hover{
+background:transparent;
+color:#c9a45c;
+border:1px solid #c9a45c;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="index.html">
+<img src="shashi-digital-studio-logo.png" alt="Shashi Digital Studio logo">
+<span>SHASHI DIGITAL STUDIO</span>
+</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="portfolio.html">PORTFOLIO</a>
+<a href="services-booking.html">SERVICES &amp; BOOKING</a>
+<a href="contact.html">CONTACT US</a>
+</nav>
+</div>
+</header>
+
+<main>
+<section>
+<div class="wrap">
+<div class="reveal">
+<div class="eyebrow">WHAT WE DO</div>
+<h2>Our Services</h2>
+<p class="muted">Photography for the moments you want to remember.</p>
+</div>
+<div class="cards">
 <div class="card reveal"><h3>Wedding Photography</h3><p>Beautifully documenting the emotions and special moments of your wedding day.</p></div>
 <div class="card reveal"><h3>Candid Photography</h3><p>Natural expressions and genuine moments captured as they happen.</p></div>
 <div class="card reveal"><h3>Pre-Wedding Shoots</h3><p>Creative couple portraits that tell your story.</p></div>
 <div class="card reveal"><h3>Baby &amp; Kids Photography</h3><p>Sweet memories and joyful milestones of your little ones.</p></div>
 <div class="card reveal"><h3>Birthday &amp; Events</h3><p>Special celebrations and family occasions captured with care.</p></div>
 <div class="card reveal"><h3>Portrait Photography</h3><p>Personal, family and professional portraits with a timeless look.</p></div>
-</div></div></section>
-<section><div class="wrap two"><div class="reveal"><div class="eyebrow">BOOKING</div><h2>Tell us about your day.</h2><p class="muted">Share your details. Your enquiry will open in WhatsApp.</p></div><form class="reveal" onsubmit="bookingMessage(event)"><input name="name" placeholder="Your name" required><input name="phone" placeholder="Phone number" required><select name="service" required><option value="">Select a service</option><option>Wedding Photography</option><option>Candid Photography</option><option>Pre-Wedding Shoot</option><option>Baby &amp; Kids Photography</option><option>Birthday &amp; Events</option><option>Portrait Photography</option></select><input type="date" name="date"><input name="location" placeholder="Event location"><textarea name="message" placeholder="Tell us more about your event"></textarea><button class="btn" type="submit">SEND BOOKING ENQUIRY</button></form></div></section>
-</main><footer><div class="wrap">© Shashi Digital Studio · Every moment. Forever. · <a href="tel:7386144866">7386144866</a></div></footer><div class="float-actions"><a class="call" href="tel:7386144866">CALL NOW</a><a class="wa" href="https://wa.me/917386144866" target="_blank" rel="noopener">WHATSAPP</a></div><script>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap two">
+<div class="reveal">
+<div class="eyebrow">BOOKING</div>
+<h2>Tell us about your day.</h2>
+<p class="muted">Share your details. Your enquiry will open in WhatsApp.</p>
+</div>
+<form class="reveal" onsubmit="bookingMessage(event)">
+<input name="name" placeholder="Your name" required>
+<input name="phone" placeholder="Phone number" required>
+<select name="service" required>
+<option value="">Select a service</option>
+<option>Wedding Photography</option>
+<option>Candid Photography</option>
+<option>Pre-Wedding Shoot</option>
+<option>Baby &amp; Kids Photography</option>
+<option>Birthday &amp; Events</option>
+<option>Portrait Photography</option>
+</select>
+<input type="date" name="date">
+<input name="location" placeholder="Event location">
+<textarea name="message" placeholder="Tell us more about your event"></textarea>
+<button class="btn" type="submit">SEND BOOKING ENQUIRY</button>
+</form>
+</div>
+</section>
+
+<!-- NEXT PAGE BUTTON -->
+<section class="next-page-wrap">
+<p>CONTINUE EXPLORING</p>
+<h2>Let’s Get in Touch</h2>
+<a href="contact.html" class="next-page-button">NEXT: CONTACT US →</a>
+</section>
+</main>
+
+<footer>
+<div class="wrap">© Shashi Digital Studio · Every moment. Forever. · <a href="tel:7386144866">7386144866</a></div>
+</footer>
+<div class="float-actions">
+<a class="call" href="tel:7386144866">CALL NOW</a>
+<a class="wa" href="https://wa.me/917386144866" target="_blank" rel="noopener">WHATSAPP</a>
+</div>
+<script>
 const header=document.querySelector('header');let last=window.scrollY;
 window.addEventListener('scroll',()=>{const now=window.scrollY;if(now>last&&now>130)header.classList.add('hide');else header.classList.remove('hide');last=now;},{passive:true});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 function bookingMessage(e){e.preventDefault();const f=e.target;const d=new FormData(f);const msg=`Shashi Digital Studio Booking Enquiry%0AName: ${d.get('name')}%0APhone: ${d.get('phone')}%0AService: ${d.get('service')}%0ADate: ${d.get('date')}%0ALocation: ${d.get('location')}%0AMessage: ${d.get('message')}`;window.open('https://wa.me/917386144866?text='+encodeURIComponent(msg),'_blank')}
-</script></body></html>
+</script>
+</body>
+</html>
