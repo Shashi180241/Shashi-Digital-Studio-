@@ -5,63 +5,154 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b0b">
 <title>Portfolio | Shashi Digital Studio</title>
+
 <style>
 :root{--bg:#0b0b0b;--panel:#151515;--gold:#c9a45c;--cream:#f5f0e6;--muted:#b8b1a3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+body.lightbox-open{overflow:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin:auto}
+
 header{position:fixed;z-index:20;top:0;left:0;width:100%;background:rgba(10,10,10,.94);border-bottom:1px solid #33291a;backdrop-filter:blur(10px);transition:transform .35s,opacity .35s}
-header.hide{transform:translateY(-110%);opacity:0}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:54px;height:54px;object-fit:contain}.brand span{font-family:Georgia,serif;letter-spacing:2px;color:var(--gold);font-size:15px}
-nav{display:flex;gap:22px;flex-wrap:wrap}nav a{font-size:12px;letter-spacing:1.2px;color:#eee}nav a:hover,nav a.active{color:var(--gold)}
-main{padding-top:76px}.hero{min-height:75vh;display:grid;place-items:center;text-align:center;padding:70px 0;background:radial-gradient(ellipse at center,#292115 0%,#0b0b0b 65%)}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(42px,7vw,82px);margin:10px 0}h2{font-size:clamp(30px,4vw,48px);color:var(--gold);margin:0 0 22px}h3{font-size:24px;color:var(--gold)}
-.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px}.lead{max-width:700px;margin:20px auto;color:#d4cec2;font-size:18px}
-.btn{display:inline-block;border:1px solid var(--gold);padding:12px 22px;color:var(--gold);letter-spacing:1px;font-size:12px;margin:8px 7px 0 0;transition:.25s}.btn:hover{background:var(--gold);color:#111}
-section{padding:85px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.portrait{width:100%;max-height:540px;object-fit:cover;border:1px solid #4a3a20}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid #33291a;padding:25px}.card p{color:var(--muted);font-size:14px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gallery figure{margin:0;background:#151515}.gallery img{width:100%;height:280px;object-fit:cover;display:block}.gallery figcaption{padding:12px;color:var(--gold);font-family:Georgia,serif}
-form{display:grid;gap:13px;max-width:700px}input,select,textarea{width:100%;padding:14px;background:#171717;border:1px solid #51432c;color:#fff;font:inherit}textarea{min-height:120px}
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.contact-card{padding:24px;border:1px solid #40321d;background:#141414}.contact-card strong{display:block;color:var(--gold);letter-spacing:1px;margin-bottom:8px}
+header.hide{transform:translateY(-110%);opacity:0}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:54px;height:54px;object-fit:contain}
+.brand span{font-family:Georgia,serif;letter-spacing:2px;color:var(--gold);font-size:15px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-size:12px;letter-spacing:1.2px;color:#eee}
+nav a:hover,nav a.active{color:var(--gold)}
+
+main{padding-top:76px}
+h2{font-family:Georgia,serif;font-weight:400;line-height:1.2;font-size:clamp(30px,4vw,48px);color:var(--gold);margin:0 0 22px}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px}
+section{padding:85px 0}
+.muted{color:var(--muted)}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery figure{margin:0;background:#151515;cursor:pointer;overflow:hidden}
+.gallery img{width:100%;height:280px;object-fit:cover;display:block;transition:transform .4s,filter .4s}
+.gallery figure:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.gallery figcaption{padding:12px;color:var(--gold);font-family:Georgia,serif}
+
 footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(--muted);font-size:12px}
-.float-actions{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;gap:9px}.float-actions a{border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;box-shadow:0 5px 20px #0008}.call{background:var(--gold);color:#111}.wa{background:#188b50;color:#fff}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
-@media(max-width:760px){.nav{align-items:flex-start;padding:10px 0;flex-direction:column}.brand img{width:42px;height:42px}nav{gap:12px}nav a{font-size:10px}.two,.cards,.contact-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:190px}main{padding-top:110px}.hero{min-height:65vh}section{padding:60px 0}}
+.float-actions{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;gap:9px}
+.float-actions a{border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;box-shadow:0 5px 20px #0008}
+.call{background:var(--gold);color:#111}
+.wa{background:#188b50;color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
 
 /* NEXT PAGE BUTTON */
-.next-page-wrap{
+.next-page-wrap{text-align:center;padding:55px 20px;background:#090909;border-top:1px solid #c9a45c}
+.next-page-wrap p{color:#c9a45c;letter-spacing:3px;font-size:11px}
+.next-page-wrap h2{font-size:clamp(25px,4vw,38px);margin-bottom:18px}
+.next-page-button{display:inline-block;margin-top:15px;padding:15px 30px;background:#c9a45c;color:#090909;font-size:13px;font-weight:bold;letter-spacing:1px;transition:.25s}
+.next-page-button:hover{background:transparent;color:#c9a45c;border:1px solid #c9a45c}
+
+/* IMAGE CAROUSEL LIGHTBOX */
+.lightbox{
+position:fixed;
+inset:0;
+z-index:1000;
+background:rgba(0,0,0,.96);
+display:none;
+align-items:center;
+justify-content:center;
+padding:65px 65px 85px;
+touch-action:pan-y;
+}
+.lightbox.open{display:flex}
+.lightbox-content{
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+.lightbox-image{
+max-width:100%;
+max-height:calc(100vh - 155px);
+width:auto;
+height:auto;
+object-fit:contain;
+display:block;
+user-select:none;
+-webkit-user-drag:none;
+}
+.lightbox-caption{
+color:var(--gold);
+font-family:Georgia,serif;
+font-size:17px;
+margin-top:13px;
 text-align:center;
-padding:55px 20px;
-background:#090909;
-border-top:1px solid #c9a45c;
 }
-.next-page-wrap p{
-color:#c9a45c;
-letter-spacing:3px;
-font-size:11px;
+.lightbox-counter{
+color:#b8b1a3;
+font-size:12px;
+margin-top:4px;
 }
-.next-page-wrap h2{
-font-size:clamp(25px,4vw,38px);
-margin-bottom:18px;
+.lightbox-close{
+position:absolute;
+top:15px;
+right:20px;
+width:45px;
+height:45px;
+border:1px solid #80683c;
+border-radius:50%;
+background:#171717;
+color:#fff;
+font-size:28px;
+cursor:pointer;
+z-index:3;
 }
-.next-page-button{
-display:inline-block;
-margin-top:15px;
-padding:15px 30px;
-background:#c9a45c;
-color:#090909;
-font-size:13px;
-font-weight:bold;
-letter-spacing:1px;
-text-decoration:none;
-transition:.25s;
+.lightbox-arrow{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+width:48px;
+height:60px;
+border:1px solid #80683c;
+background:rgba(20,20,20,.85);
+color:var(--gold);
+font-size:32px;
+cursor:pointer;
+z-index:2;
+transition:.2s;
 }
-.next-page-button:hover{
-background:transparent;
-color:#c9a45c;
-border:1px solid #c9a45c;
+.lightbox-arrow:hover,.lightbox-close:hover{
+background:var(--gold);
+color:#111;
+}
+.lightbox-prev{left:15px}
+.lightbox-next{right:15px}
+
+@media(max-width:760px){
+.nav{align-items:flex-start;padding:10px 0;flex-direction:column}
+.brand img{width:42px;height:42px}
+nav{gap:12px}
+nav a{font-size:10px}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.gallery img{height:190px}
+main{padding-top:110px}
+section{padding:60px 0}
+.lightbox{padding:65px 12px 75px}
+.lightbox-image{max-width:100%;max-height:calc(100vh - 170px)}
+.lightbox-prev{left:5px}
+.lightbox-next{right:5px}
+.lightbox-arrow{width:35px;height:48px;font-size:25px}
+.lightbox-close{top:10px;right:10px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="wrap nav">
 <a class="brand" href="index.html">
@@ -70,7 +161,7 @@ border:1px solid #c9a45c;
 </a>
 <nav>
 <a href="index.html">HOME</a>
-<a href="portfolio.html">PORTFOLIO</a>
+<a href="portfolio.html" class="active">PORTFOLIO</a>
 <a href="services-booking.html">SERVICES &amp; BOOKING</a>
 <a href="contact.html">CONTACT US</a>
 </nav>
@@ -80,28 +171,41 @@ border:1px solid #c9a45c;
 <main>
 <section>
 <div class="wrap">
+
 <div class="reveal">
 <div class="eyebrow">OUR WORK</div>
 <h2>Portfolio</h2>
 <p class="muted">A collection of moments captured with care.</p>
 </div>
+
 <div class="gallery">
+
 <figure class="reveal"><img src="bride-candid.webp" alt="Bride candid"><figcaption>Bridal Candid</figcaption></figure>
+
 <figure class="reveal"><img src="couple-portrait.webp" alt="Couple portrait"><figcaption>Couple Portrait</figcaption></figure>
+
 <figure class="reveal"><img src="wedding-family-ceremony.webp" alt="Wedding family ceremony"><figcaption>Wedding Ceremony</figcaption></figure>
+
 <figure class="reveal"><img src="wedding-family-portrait.webp" alt="Wedding family portrait"><figcaption>Family Portrait</figcaption></figure>
+
 <figure class="reveal"><img src="wedding-hands-detail.webp" alt="Wedding hands detail"><figcaption>Wedding Details</figcaption></figure>
+
 <figure class="reveal"><img src="wedding-ritual.webp" alt="Wedding ritual"><figcaption>Wedding Rituals</figcaption></figure>
+
 <figure class="reveal"><img src="baby-portrait.webp" alt="Baby portrait"><figcaption>Baby Portrait</figcaption></figure>
+
 <figure class="reveal"><img src="birthday-family.webp" alt="Birthday family"><figcaption>Birthday Celebration</figcaption></figure>
+
 <figure class="reveal"><img src="flower-detail.webp" alt="Flower detail"><figcaption>Details</figcaption></figure>
+
 <figure class="reveal"><img src="photographer-profile.webp" alt="Photographer profile"><figcaption>Photography</figcaption></figure>
+
 <figure class="reveal"><img src="shashi-photographer.webp" alt="Shashi photographer"><figcaption>Behind the Camera</figcaption></figure>
+
 </div>
 </div>
 </section>
 
-<!-- NEXT PAGE BUTTON -->
 <section class="next-page-wrap">
 <p>CONTINUE EXPLORING</p>
 <h2>Let’s Plan Your Special Moments</h2>
@@ -112,16 +216,127 @@ border:1px solid #c9a45c;
 <footer>
 <div class="wrap">© Shashi Digital Studio · Every moment. Forever. · <a href="tel:7386144866">7386144866</a></div>
 </footer>
+
 <div class="float-actions">
 <a class="call" href="tel:7386144866">CALL NOW</a>
 <a class="wa" href="https://wa.me/917386144866" target="_blank" rel="noopener">WHATSAPP</a>
 </div>
+
+<!-- IMAGE VIEWER -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">×</button>
+<button class="lightbox-arrow lightbox-prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+
+<div class="lightbox-content" id="lightboxContent">
+<img class="lightbox-image" id="lightboxImage" src="" alt="">
+<div class="lightbox-caption" id="lightboxCaption"></div>
+<div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<button class="lightbox-arrow lightbox-next" id="lightboxNext" aria-label="Next image">›</button>
+</div>
+
 <script>
-const header=document.querySelector('header');let last=window.scrollY;
-window.addEventListener('scroll',()=>{const now=window.scrollY;if(now>last&&now>130)header.classList.add('hide');else header.classList.remove('hide');last=now;},{passive:true});
-const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+const header=document.querySelector('header');
+let last=window.scrollY;
+
+window.addEventListener('scroll',()=>{
+const now=window.scrollY;
+if(now>last&&now>130)header.classList.add('hide');
+else header.classList.remove('hide');
+last=now;
+},{passive:true});
+
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add('visible');
+io.unobserve(e.target);
+}
+}),{threshold:.12});
+
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-function bookingMessage(e){e.preventDefault();const f=e.target;const d=new FormData(f);const msg=`Shashi Digital Studio Booking Enquiry%0AName: ${d.get('name')}%0APhone: ${d.get('phone')}%0AService: ${d.get('service')}%0ADate: ${d.get('date')}%0ALocation: ${d.get('location')}%0AMessage: ${d.get('message')}`;window.open('https://wa.me/917386144866?text='+encodeURIComponent(msg),'_blank')}
+
+/* CAROUSEL FUNCTIONALITY */
+const galleryImages=[...document.querySelectorAll('.gallery figure img')];
+const lightbox=document.getElementById('lightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const lightboxCaption=document.getElementById('lightboxCaption');
+const lightboxCounter=document.getElementById('lightboxCounter');
+const lightboxContent=document.getElementById('lightboxContent');
+
+let currentIndex=0;
+let touchStartX=0;
+let touchEndX=0;
+
+function showImage(index){
+currentIndex=(index+galleryImages.length)%galleryImages.length;
+const img=galleryImages[currentIndex];
+
+lightboxImage.src=img.src;
+lightboxImage.alt=img.alt;
+lightboxCaption.textContent=img.closest('figure').querySelector('figcaption').textContent;
+lightboxCounter.textContent=(currentIndex+1)+' / '+galleryImages.length;
+}
+
+function openLightbox(index){
+showImage(index);
+lightbox.classList.add('open');
+lightbox.setAttribute('aria-hidden','false');
+document.body.classList.add('lightbox-open');
+document.getElementById('lightboxClose').focus();
+}
+
+function closeLightbox(){
+lightbox.classList.remove('open');
+lightbox.setAttribute('aria-hidden','true');
+document.body.classList.remove('lightbox-open');
+lightboxImage.src='';
+}
+
+function nextImage(){
+showImage(currentIndex+1);
+}
+
+function previousImage(){
+showImage(currentIndex-1);
+}
+
+galleryImages.forEach((img,index)=>{
+img.closest('figure').addEventListener('click',()=>openLightbox(index));
+});
+
+document.getElementById('lightboxNext').addEventListener('click',nextImage);
+document.getElementById('lightboxPrev').addEventListener('click',previousImage);
+document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
+
+lightbox.addEventListener('click',e=>{
+if(e.target===lightbox)closeLightbox();
+});
+
+/* KEYBOARD CONTROLS */
+document.addEventListener('keydown',e=>{
+if(!lightbox.classList.contains('open'))return;
+
+if(e.key==='ArrowRight')nextImage();
+if(e.key==='ArrowLeft')previousImage();
+if(e.key==='Escape')closeLightbox();
+});
+
+/* MOBILE SWIPE CONTROLS */
+lightboxContent.addEventListener('touchstart',e=>{
+touchStartX=e.changedTouches[0].screenX;
+},{passive:true});
+
+lightboxContent.addEventListener('touchend',e=>{
+touchEndX=e.changedTouches[0].screenX;
+const distance=touchEndX-touchStartX;
+
+if(Math.abs(distance)>50){
+if(distance<0)nextImage();
+else previousImage();
+}
+},{passive:true});
 </script>
+
 </body>
 </html>
