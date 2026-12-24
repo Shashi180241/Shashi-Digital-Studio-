@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>लक्ष्मी सौभाग्य | Shashi Digital Studio</title>
+<style>
+:root{--bg:#0b0b0b;--gold:#c9a45c;--cream:#f5f0e6;--muted:#b8b1a3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211a10,#090909 65%);color:var(--cream);font-family:Arial,sans-serif;min-height:100vh}
+header{padding:17px 5%;border-bottom:1px solid #3c2e19;display:flex;justify-content:space-between;align-items:center;gap:12px}
+a{color:var(--gold);text-decoration:none}.brand{font-family:Georgia,serif;letter-spacing:2px;font-size:13px}
+main{width:min(1100px,94%);margin:40px auto;text-align:center}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:4px}
+h1{font:400 clamp(30px,5vw,48px) Georgia,serif;color:var(--gold);margin:8px 0}
+.sub{color:var(--muted);font-size:13px}
+.viewer-shell{margin:35px auto 18px;min-height:300px;padding:22px 14px;border:1px solid #6d552e;background:linear-gradient(145deg,#17130e,#080808);box-shadow:0 18px 55px #0009;display:grid;place-items:center}
+.pending{max-width:440px;padding:28px 18px}.pending .symbol{font-size:50px;color:var(--gold)}
+.pending h2{font:400 23px Georgia,serif;color:var(--gold)}
+.pending p{font-size:13px;color:var(--muted);line-height:1.7}
+#flipbook{display:none;margin:auto}
+.controls{display:none;justify-content:center;gap:12px;align-items:center;margin:18px auto}
+.controls button,.fullscreen{border:1px solid var(--gold);background:#17130e;color:var(--gold);padding:10px 17px;cursor:pointer}
+#pageCount{color:var(--muted);font-size:12px;min-width:80px}
+.hint{font-size:11px;color:#8e877a;margin:12px 0 28px}
+@media(max-width:600px){main{margin:28px auto}.viewer-shell{padding:8px;min-height:250px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">SHASHI DIGITAL STUDIO</a><a href="portfolio.html">← BACK TO PORTFOLIO</a></header>
+<main>
+<div class="eyebrow">WEDDING ALBUM</div><h1>लक्ष्मी सौभाग्य</h1><p class="sub">A timeless story, page by page.</p>
+<div class="viewer-shell">
+<div class="pending" id="pending"><div class="symbol">❖</div><h2>Your 3D Album Is Being Prepared</h2><p>The original wedding album PDF will be placed here. Once added, this space will display the album with realistic 3D page-turning effects.</p></div>
+<div id="flipbook"></div>
+</div>
+<div class="controls" id="controls"><button id="prev" type="button">‹ Previous</button><span id="pageCount"></span><button id="next" type="button">Next ›</button><button class="fullscreen" id="full" type="button">Full Screen</button></div>
+<p class="hint">On mobile, swipe to turn pages. On desktop, use the page corners or navigation controls.</p>
+</main>
+</body>
+</html>
