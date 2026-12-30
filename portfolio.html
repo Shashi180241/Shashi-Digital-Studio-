@@ -350,5 +350,36 @@ else previousImage();
 },{passive:true});
 </script>
 
+
+
+<!-- Remove any legacy Albums card/section from the Portfolio page -->
+<style>
+  .portfolio-albums-removed { display: none !important; }
+</style>
+<script>
+(function () {
+  function removeAlbumSection() {
+    document.querySelectorAll('a[href*="albums.html"], a[href*="/albums"]').forEach(function (link) {
+      var card = link.closest('article, figure, .album-card, .card, .portfolio-card, .gallery-item');
+      if (card) card.classList.add('portfolio-albums-removed');
+      else link.classList.add('portfolio-albums-removed');
+    });
+    document.querySelectorAll('body *').forEach(function (el) {
+      if (el.children.length > 0) return;
+      var label = (el.textContent || '').trim();
+      if (/^albums?$/i.test(label) || label.indexOf('లక్ష్మీ సౌభాగ్య') !== -1) {
+        var card = el.closest('article, figure, .album-card, .card, .portfolio-card, .gallery-item, section');
+        if (card) card.classList.add('portfolio-albums-removed');
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', removeAlbumSection);
+  } else {
+    removeAlbumSection();
+  }
+})();
+</script>
+
 </body>
 </html>
