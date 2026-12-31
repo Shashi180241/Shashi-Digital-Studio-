@@ -181,6 +181,9 @@ function enableClickToEdit(){
    document.getElementById('ins_weight').value=el.style.fontWeight||'';
    document.getElementById('ins_animation').value='';document.getElementById('ins_effect').value='';
    document.getElementById('inspectorStatus').textContent='Selected. Change settings, then Apply to Preview.';
+   const inspector=document.getElementById('elementInspector');
+   inspector.style.borderColor='#e8a0b8';
+   inspector.scrollIntoView({behavior:'smooth',block:'start'});
   });
  });
  const saved=content.element_edits||{};
