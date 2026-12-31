@@ -35,9 +35,10 @@ button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;backgr
 </section>
 <section id="panel">
 <div class="top"><h1>Dashboard</h1><button id="logout" type="button">Sign out</button></div>
-<p>Signed in successfully. Your private admin connection is active.</p>
-<p class="muted">Next setup step: create the bookings table and owner-only database policies before enabling booking management.</p>
-<div id="statusPanel" role="status"></div>
+<p>Booking enquiries</p>
+<div id="statusPanel" role="status" aria-live="polite"></div>
+<div id="bookingList"></div>
+<button id="refreshBookings" type="button">Refresh bookings</button>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -45,7 +46,8 @@ button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;backgr
 <script>
 const client=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
 const login=document.getElementById('login'),panel=document.getElementById('panel'),status=document.getElementById('status');
-function showSession(session){login.style.display=session?'none':'block';panel.style.display=session?'block':'none';}
+const statusPanel=document.getElementById('statusPanel'),bookingList=document.getElementById('bookingList');
+function showSession(session){login.style.display=session?'none':'block';panel.style.display=session?'block':'none';if(session)loadBookings();}
 client.auth.getSession().then(({data})=>showSession(data.session));
 client.auth.onAuthStateChange((_event,session)=>showSession(session));
 document.getElementById('loginForm').addEventListener('submit',async e=>{
@@ -54,6 +56,23 @@ document.getElementById('loginForm').addEventListener('submit',async e=>{
  status.textContent=error?error.message:'';
 });
 document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();status.textContent='';});
+document.getElementById('refreshBookings').addEventListener('click',loadBookings);
+async function loadBookings(){
+ statusPanel.textContent='Loading bookings…';bookingList.replaceChildren();
+ const {data,error}=await client.from('bookings').select('*').order('created_at',{ascending:false});
+ if(error){statusPanel.textContent='Could not load bookings: '+error.message;return;}
+ statusPanel.textContent=data.length?data.length+' booking enquiry/enquiries':'No booking enquiries yet.';
+ data.forEach(row=>{
+  const card=document.createElement('article');card.style.cssText='margin:14px 0;padding:16px;border:1px solid #59414b;border-radius:10px;background:#171317';
+  const title=document.createElement('h2');title.style.cssText='color:#e8a0b8;font:20px Georgia,serif;margin:0 0 8px';title.textContent=row.customer_name+' — '+row.service;card.append(title);
+  const details=document.createElement('p');details.style.cssText='white-space:pre-wrap;color:#ddd;line-height:1.6';details.textContent='Phone: '+row.phone+'\nDate: '+(row.event_date||'Not provided')+'\nLocation: '+(row.event_location||'Not provided')+'\nMessage: '+(row.message||'')+'\nReceived: '+new Date(row.created_at).toLocaleString();card.append(details);
+  const label=document.createElement('label');label.textContent='Status';label.style.cssText='display:block;margin:8px 0';
+  const select=document.createElement('select');select.style.cssText='padding:10px;background:#0d0b0c;color:white;border:1px solid #59414b;border-radius:6px';
+  ['New','Confirmed','Rejected','Completed'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);});
+  select.value=row.status;select.addEventListener('change',async()=>{select.disabled=true;const {error}=await client.from('bookings').update({status:select.value}).eq('id',row.id);select.disabled=false;if(error){statusPanel.textContent='Update failed: '+error.message;select.value=row.status;}else{row.status=select.value;statusPanel.textContent='Booking status updated.';}});
+  label.append(select);card.append(label);bookingList.append(card);
+ });
+}
 </script>
 </body>
 </html>
