@@ -263,6 +263,9 @@ function showSession(session){
    await loadContent();
    if(token!==sessionLoadToken)return;
    editorRead();
+   applyEditorPreview();
+   enableClickToEdit();
+   buildLayoutControls();
    await loadBookings();
   }catch(err){
    document.getElementById('notice').textContent='Dashboard loading error: '+(err&&err.message?err.message:'Please refresh the page.');
