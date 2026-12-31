@@ -19,7 +19,8 @@
     if(c.owner_role)set('main .wrap.two .muted',c.owner_role);
     if(c.about_text){const p=about.querySelectorAll('p');if(p[1])p[1].textContent=c.about_text}
    }
-   imgs('main .portrait',c.profile_image);\n   if(c.name_extra){const h=document.querySelector('main .wrap.two h3');if(h){let x=document.getElementById('sds-name-extra');if(!x){x=document.createElement('p');x.id='sds-name-extra';x.className='muted';h.insertAdjacentElement('afterend',x)}x.textContent=c.name_extra}}
+   imgs('main .portrait',c.profile_image);
+   if(c.name_extra){const h=document.querySelector('main .wrap.two h3');if(h){let x=document.getElementById('sds-name-extra');if(!x){x=document.createElement('p');x.id='sds-name-extra';x.className='muted';h.insertAdjacentElement('afterend',x)}x.textContent=c.name_extra}}
   }else if(is('portfolio')){
    set('main .page-title',c.portfolio_heading);set('main .reveal > p.muted',c.portfolio_intro);
   }else if(is('services-booking')){
