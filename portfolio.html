@@ -159,7 +159,13 @@ section{padding:60px 0}
 .lightbox-close{top:10px;right:10px}
 }
 .page-title{font-family:Georgia,serif;font-weight:400;line-height:1.2;font-size:clamp(30px,4vw,48px);color:var(--gold);margin:0 0 22px}
+
+.portfolio-filters{display:flex;flex-wrap:wrap;gap:9px;margin:26px 0 30px}.portfolio-filter{border:1px solid #705b37;background:#141414;color:#ddd;padding:10px 15px;font-size:10px;letter-spacing:1px;cursor:pointer;transition:.2s}.portfolio-filter:hover,.portfolio-filter.active{background:var(--gold);border-color:var(--gold);color:#111}.gallery figure[hidden]{display:none!important}@media(max-width:760px){.portfolio-filters{gap:7px}.portfolio-filter{padding:9px 11px;font-size:9px}}
 </style>
+
+/* Responsive mobile navigation */
+@media(max-width:760px){header .nav{position:relative;display:flex;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;padding:10px 0!important}.brand{max-width:calc(100% - 58px)}.brand span{font-size:12px!important;letter-spacing:1px!important}.mobile-nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--pink,#c9a45c);background:#151515;color:var(--pink,#c9a45c);font-size:23px;border-radius:6px;cursor:pointer}.nav nav{display:none!important;flex:0 0 100%;width:100%;padding:12px 0 8px;flex-direction:column!important;gap:0!important}.nav nav.mobile-nav-open{display:flex!important}.nav nav a{display:block;padding:11px 8px;border-top:1px solid rgba(255,255,255,.08);font-size:12px!important}}
+@media(min-width:761px){.mobile-nav-toggle{display:none!important}}
 </head>
 
 <body>
@@ -188,31 +194,32 @@ section{padding:60px 0}
 <div class="eyebrow">OUR WORK</div>
 <h1 class="page-title">Portfolio</h1>
 <p class="muted">A collection of moments captured with care.</p>
+<div class="portfolio-filters" id="portfolio-filters" aria-label="Filter portfolio photos"><button class="portfolio-filter active" data-filter="all">ALL WORK</button><button class="portfolio-filter" data-filter="wedding">WEDDING</button><button class="portfolio-filter" data-filter="couple">COUPLE</button><button class="portfolio-filter" data-filter="baby">BABY &amp; KIDS</button><button class="portfolio-filter" data-filter="birthday">BIRTHDAY</button><button class="portfolio-filter" data-filter="other">OTHER</button></div>
 </div>
 
 <div class="gallery">
 
-<figure class="reveal"><img src="bride-candid.webp" alt="Bride candid"><figcaption>Bridal Candid</figcaption></figure>
+<figure class="reveal" data-category="wedding"><img src="bride-candid.webp" alt="Bride candid"><figcaption>Bridal Candid</figcaption></figure>
 
-<figure class="reveal"><img src="couple-portrait.webp" alt="Couple portrait"><figcaption>Couple Portrait</figcaption></figure>
+<figure class="reveal" data-category="couple"><img src="couple-portrait.webp" alt="Couple portrait"><figcaption>Couple Portrait</figcaption></figure>
 
-<figure class="reveal"><img src="wedding-family-ceremony.webp" alt="Wedding family ceremony"><figcaption>Wedding Ceremony</figcaption></figure>
+<figure class="reveal" data-category="wedding"><img src="wedding-family-ceremony.webp" alt="Wedding family ceremony"><figcaption>Wedding Ceremony</figcaption></figure>
 
-<figure class="reveal"><img src="wedding-family-portrait.webp" alt="Wedding family portrait"><figcaption>Family Portrait</figcaption></figure>
+<figure class="reveal" data-category="wedding"><img src="wedding-family-portrait.webp" alt="Wedding family portrait"><figcaption>Family Portrait</figcaption></figure>
 
-<figure class="reveal"><img src="wedding-hands-detail.webp" alt="Wedding hands detail"><figcaption>Wedding Details</figcaption></figure>
+<figure class="reveal" data-category="wedding"><img src="wedding-hands-detail.webp" alt="Wedding hands detail"><figcaption>Wedding Details</figcaption></figure>
 
-<figure class="reveal"><img src="wedding-ritual.webp" alt="Wedding ritual"><figcaption>Wedding Rituals</figcaption></figure>
+<figure class="reveal" data-category="wedding"><img src="wedding-ritual.webp" alt="Wedding ritual"><figcaption>Wedding Rituals</figcaption></figure>
 
-<figure class="reveal"><img src="baby-portrait.webp" alt="Baby portrait"><figcaption>Baby Portrait</figcaption></figure>
+<figure class="reveal" data-category="baby"><img src="baby-portrait.webp" alt="Baby portrait"><figcaption>Baby Portrait</figcaption></figure>
 
-<figure class="reveal"><img src="birthday-family.webp" alt="Birthday family"><figcaption>Birthday Celebration</figcaption></figure>
+<figure class="reveal" data-category="birthday"><img src="birthday-family.webp" alt="Birthday family"><figcaption>Birthday Celebration</figcaption></figure>
 
-<figure class="reveal"><img src="flower-detail.webp" alt="Flower detail"><figcaption>Details</figcaption></figure>
+<figure class="reveal" data-category="other"><img src="flower-detail.webp" alt="Flower detail"><figcaption>Details</figcaption></figure>
 
-<figure class="reveal"><img src="photographer-profile.webp" alt="Photographer profile"><figcaption>Photography</figcaption></figure>
+<figure class="reveal" data-category="other"><img src="photographer-profile.webp" alt="Photographer profile"><figcaption>Photography</figcaption></figure>
 
-<figure class="reveal"><img src="shashi-photographer.webp" alt="Shashi photographer"><figcaption>Behind the Camera</figcaption></figure>
+<figure class="reveal" data-category="other"><img src="shashi-photographer.webp" alt="Shashi photographer"><figcaption>Behind the Camera</figcaption></figure>
 
 </div>
 </div>
@@ -427,6 +434,14 @@ try{
  jobs.forEach(([el,name])=>{el.dataset.sdsAnim=name;observer.observe(el)});
 }catch(err){console.warn('Studio animation settings unavailable',err)}
 })();
+</script>
+
+<script id="sds-mobile-navigation">
+(function(){function setup(){document.querySelectorAll('header .nav').forEach(function(bar){var nav=bar.querySelector('nav');if(!nav||bar.querySelector('.mobile-nav-toggle'))return;var btn=document.createElement('button');btn.type='button';btn.className='mobile-nav-toggle';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');btn.innerHTML='☰';btn.addEventListener('click',function(){var open=nav.classList.toggle('mobile-nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');btn.innerHTML=open?'×':'☰'});bar.insertBefore(btn,nav)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();
+</script>
+
+<script id="portfolio-filter-controller">
+document.querySelectorAll('#portfolio-filters .portfolio-filter').forEach(function(btn){btn.addEventListener('click',function(){var filter=btn.dataset.filter;document.querySelectorAll('#portfolio-filters .portfolio-filter').forEach(function(b){b.classList.toggle('active',b===btn)});document.querySelectorAll('.gallery figure').forEach(function(card){card.hidden=filter!=='all'&&card.dataset.category!==filter})})});
 </script>
 </body>
 </html>
