@@ -155,5 +155,52 @@ io.unobserve(e.target);
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<style id="sds-animation-engine">
+@keyframes sdsFade{from{opacity:0}to{opacity:1}}
+@keyframes sdsFadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes sdsSlideLeft{from{opacity:0;transform:translateX(-35px)}to{opacity:1;transform:none}}
+@keyframes sdsSlideRight{from{opacity:0;transform:translateX(35px)}to{opacity:1;transform:none}}
+@keyframes sdsZoom{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes sdsBounce{0%{opacity:0;transform:translateY(25px)}65%{opacity:1;transform:translateY(-7px)}100%{opacity:1;transform:none}}
+@keyframes sdsTypewriter{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes sdsZoomIn{from{opacity:0;transform:scale(.78)}to{opacity:1;transform:scale(1)}}
+@keyframes sdsZoomOut{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+@keyframes sdsFlip{from{opacity:0;transform:perspective(700px) rotateY(65deg)}to{opacity:1;transform:perspective(700px) rotateY(0)}}
+@keyframes sdsSectionFade{from{opacity:0}to{opacity:1}}
+@keyframes sdsSectionUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+.sds-animation-play{animation-duration:var(--sds-duration,1s)!important;animation-delay:var(--sds-delay,0ms)!important;animation-fill-mode:both!important;animation-timing-function:ease!important}
+@media(prefers-reduced-motion:reduce){.sds-animation-play{animation:none!important}}
+</style>
+<script id="sds-animation-controller">
+(async function(){
+try{
+ if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY)return;
+ const sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ const {data}=await sb.from('site_content').select('content').eq('id',1).maybeSingle();
+ const c=data&&data.content||{};
+ const textMap={fade:'sdsFade','fade-up':'sdsFadeUp','slide-left':'sdsSlideLeft','slide-right':'sdsSlideRight',zoom:'sdsZoom',bounce:'sdsBounce',typewriter:'sdsTypewriter'};
+ const photoMap={fade:'sdsFade','zoom-in':'sdsZoomIn','zoom-out':'sdsZoomOut','slide-left':'sdsSlideLeft','slide-right':'sdsSlideRight',flip:'sdsFlip'};
+ const sectionMap={fade:'sdsSectionFade','slide-up':'sdsSectionUp',zoom:'sdsZoom'};
+ const duration=Math.max(.3,Math.min(3,Number(c.animation_speed)||1))+'s';
+ const delay=Math.max(0,Math.min(1500,Number(c.animation_delay)||0))+'ms';
+ document.documentElement.style.setProperty('--sds-duration',duration);
+ document.documentElement.style.setProperty('--sds-delay',delay);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const jobs=[];
+ const add=(nodes,name)=>{if(!name)return;nodes.forEach(el=>{if(el.closest('#intro,.intro,header,.float-actions'))return;jobs.push([el,name])})};
+ add(document.querySelectorAll('main h1,main h2,main h3,main p,main .eyebrow,main .page-title,main figcaption,main .btn,main .next-page-button'),textMap[c.text_animation]);
+ add(document.querySelectorAll('main img,.gallery img'),photoMap[c.photo_animation]);
+ add(document.querySelectorAll('main > section'),sectionMap[c.section_transition]);
+ if(!jobs.length)return;
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;
+  const el=entry.target,anim=el.dataset.sdsAnim;
+  if(anim){el.classList.add('sds-animation-play');el.style.animationName=anim;observer.unobserve(el)}
+ }),{threshold:.12,rootMargin:'0px 0px -3% 0px'});
+ jobs.forEach(([el,name])=>{el.dataset.sdsAnim=name;observer.observe(el)});
+}catch(err){console.warn('Studio animation settings unavailable',err)}
+})();
+</script>
 </body>
 </html>
