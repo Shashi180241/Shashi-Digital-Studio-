@@ -649,6 +649,26 @@ window.addEventListener('load',()=>{
   },logoDuration);
 });
 
+
+/* OWNER-CONTROLLED HOMEPAGE CONTENT */
+(async()=>{
+ try{
+  const {data,error}=await window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY).from('site_content').select('content').eq('id',1).maybeSingle();
+  if(error||!data?.content)return;
+  const c=data.content,root=document.documentElement;
+  if(c.accent_color)root.style.setProperty('--pink',c.accent_color);
+  const h=document.querySelector('.hero-content h1');if(h&&c.hero_heading)h.textContent=c.hero_heading;
+  const lead=document.querySelector('.hero-content .lead');if(lead&&c.hero_intro)lead.textContent=c.hero_intro;
+  const about=document.querySelector('section .wrap.two');if(about){
+   const title=about.querySelector('h2');if(title&&c.about_heading)title.textContent=c.about_heading;
+   const name=about.querySelector('h3');if(name&&c.owner_name)name.textContent='Hi, I’m '+c.owner_name+'.';
+   const role=about.querySelector('.muted');if(role&&c.owner_role)role.textContent=c.owner_role;
+   const ps=about.querySelectorAll('p');if(ps[1]&&c.about_text)ps[1].textContent=c.about_text;
+   const img=about.querySelector('img');if(img&&c.profile_image)img.src=c.profile_image;
+  }
+  const tagline=document.querySelector('main section:nth-of-type(3) h2');if(tagline&&c.tagline)tagline.textContent=c.tagline;
+ }catch(e){console.warn('Site content could not be loaded',e)}
+})();
 </script>
 
 </body>
