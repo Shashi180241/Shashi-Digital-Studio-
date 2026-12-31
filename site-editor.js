@@ -11,9 +11,9 @@
   if(c.logo_url)setImage('header .brand img, .brand img',c.logo_url);
   if(path.endsWith('/portfolio.html')||path.endsWith('portfolio.html')){
    setText('main h1',c.portfolio_heading);
-   setText('main .lead, main .intro, main .page-intro',c.portfolio_intro);
+   setText('main .reveal > p.muted, main .lead, main .intro, main .page-intro',c.portfolio_intro);
   }else if(path.endsWith('/services-booking.html')||path.endsWith('services-booking.html')){
-   setText('main h1',c.services_heading);
+   setText('main h1',c.services_heading);\n   setText('main .reveal > p.muted',c.services_intro);
   }else if(path.endsWith('/contact.html')||path.endsWith('contact.html')){
    setText('main h1',c.contact_heading);
   }else if(path.endsWith('/about-founder.html')||path.endsWith('about-founder.html')){
