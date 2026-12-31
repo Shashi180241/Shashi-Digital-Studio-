@@ -51,21 +51,6 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
 .float-actions{position:fixed;right:16px;bottom:18px;z-index:30;display:grid;gap:9px}.float-actions a{border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;box-shadow:0 5px 20px #0008}.call{background:var(--gold);color:#111}.wa{background:#188b50;color:#fff}
 @media(max-width:760px){.nav{align-items:flex-start;padding:10px 0;flex-direction:column}nav{gap:11px}nav a{font-size:10px}.profile{grid-template-columns:1fr;gap:25px}.profile img{max-width:430px;margin:auto}.details{grid-template-columns:1fr}main{padding-top:15px}}
 
-/* Replaying, direction-aware founder profile reveal */
-.profile > img,.profile-copy{opacity:0;will-change:transform,opacity}
-.profile > img.sds-profile-in-left{animation:sdsProfileFromLeft .85s cubic-bezier(.2,.75,.25,1) both}
-.profile-copy.sds-profile-in-right{animation:sdsProfileFromRight .85s cubic-bezier(.2,.75,.25,1) both}
-.profile > img.sds-profile-in-right{animation:sdsProfileFromRight .85s cubic-bezier(.2,.75,.25,1) both}
-.profile-copy.sds-profile-in-left{animation:sdsProfileFromLeft .85s cubic-bezier(.2,.75,.25,1) both}
-.profile > img.sds-profile-out-left{animation:sdsProfileToLeft .65s ease both}
-.profile-copy.sds-profile-out-right{animation:sdsProfileToRight .65s ease both}
-.founder-name.sds-name-in{animation:sdsNameEnter .9s cubic-bezier(.2,.75,.25,1) both}
-@keyframes sdsProfileFromLeft{from{opacity:0;transform:translateX(-110px)}to{opacity:1;transform:translateX(0)}}
-@keyframes sdsProfileFromRight{from{opacity:0;transform:translateX(110px)}to{opacity:1;transform:translateX(0)}}
-@keyframes sdsProfileToLeft{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-110px)}}
-@keyframes sdsProfileToRight{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(110px)}}
-@keyframes sdsNameEnter{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
-@media(prefers-reduced-motion:reduce){.profile > img,.profile-copy{opacity:1!important;transform:none!important;animation:none!important}.founder-name{animation:none!important}}
 </style>
 
 <style id="sds-mobile-navigation-style">
@@ -117,47 +102,7 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
 .sds-animation-play{animation-duration:var(--sds-duration,1s)!important;animation-delay:var(--sds-delay,0ms)!important;animation-fill-mode:both!important;animation-timing-function:ease!important}
 @media(prefers-reduced-motion:reduce){.sds-animation-play{animation:none!important}}
 </style>
-<script id="sds-animation-controller">
-(async function(){
- try{
-  if(!window.supabase||!window.SUPABASE_URL||!window.SUPABASE_PUBLISHABLE_KEY)return;
-  const sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-  const {data}=await sb.from('site_content').select('content').eq('id',1).maybeSingle();
-  const c=data&&data.content||{};
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const name=document.querySelector('.founder-name'),photo=document.querySelector('.profile > img'),copy=document.querySelector('.profile-copy');
-  if(name){name.classList.remove('sds-name-in');void name.offsetWidth;name.classList.add('sds-name-in')}
-  if(!photo||!copy)return;
-  let lastY=window.scrollY,dir='down',busy=false;
-  const replay=(entering,direction)=>{
-   photo.classList.remove('sds-profile-in-left','sds-profile-in-right','sds-profile-out-left');
-   copy.classList.remove('sds-profile-in-right','sds-profile-in-left','sds-profile-out-right');
-   void photo.offsetWidth;
-   if(entering){
-    if(direction==='up'){photo.classList.add('sds-profile-in-left');copy.classList.add('sds-profile-in-right')}
-    else{photo.classList.add('sds-profile-in-right');copy.classList.add('sds-profile-in-left')}
-   }else{photo.classList.add('sds-profile-out-left');copy.classList.add('sds-profile-out-right')}
-  };
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   if(entry.target!==photo)return;
-   if(entry.isIntersecting){replay(true,dir)}
-   else if(entry.boundingClientRect.top>0){replay(false,dir)}
-  }),{threshold:.18});
-  io.observe(photo);
-  const onScroll=()=>{const y=window.scrollY;dir=y<lastY?'up':'down';lastY=y};
-  window.addEventListener('scroll',onScroll,{passive:true});
-  // When scrolling upward into the profile, the left portrait and right copy slide inward.
-  // When scrolling downward out of it, they slide outward in the opposite directions.
-  let wasVisible=false;
-  const directionalObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
-   const visible=entry.isIntersecting;
-   if(visible&&!wasVisible){replay(true,dir);wasVisible=true}
-   else if(!visible&&wasVisible){replay(false,dir);wasVisible=false}
-  }),{threshold:.2});
-  directionalObserver.observe(photo);
- }catch(err){console.warn('Founder scroll animation unavailable',err)}
-})();
-</script>
+
 
 <script id="sds-mobile-navigation">
 (function(){function setup(){document.querySelectorAll('header .nav').forEach(function(bar){var nav=bar.querySelector('nav');if(!nav||bar.querySelector('.mobile-nav-toggle'))return;var btn=document.createElement('button');btn.type='button';btn.className='mobile-nav-toggle';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');btn.innerHTML='☰';btn.addEventListener('click',function(){var open=nav.classList.toggle('mobile-nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');btn.innerHTML=open?'×':'☰'});bar.insertBefore(btn,nav)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();
