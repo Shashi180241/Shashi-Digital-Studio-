@@ -32,7 +32,7 @@
 <p class="hint">Previewలో logo, text, photo లేదా video మీద tap చేసి ఇక్కడ settings మార్చు.</p>
 <div class="grid">
 <div><label>Text content</label><textarea id="ins_text" rows="2" placeholder="Selected text"></textarea></div>
-<div><label>Replace image / video URL</label><input id="ins_src" placeholder="Paste media URL"></div>
+<div><label>Choose replacement image / video</label><input id="ins_file" type="file" accept="image/*,video/mp4,video/webm"><div id="ins_drop" tabindex="0" role="button" style="margin-top:8px;padding:18px;border:1px dashed #78606a;border-radius:10px;text-align:center;color:#b8b1a3">Drag &amp; drop a file here, or tap to choose</div><p class="hint" id="ins_upload_status">Select a photo or video to replace the selected item.</p><input id="ins_src" type="hidden"></div>
 <div><label>Font family</label><select id="ins_font"><option value="">Keep current</option><option value="Georgia,serif">Georgia</option><option value="Palatino Linotype,Book Antiqua,serif">Palatino</option><option value="Times New Roman,serif">Times New Roman</option><option value="Garamond,serif">Garamond</option><option value="Baskerville,serif">Baskerville</option><option value="Arial,sans-serif">Arial</option><option value="Helvetica,sans-serif">Helvetica</option><option value="Verdana,sans-serif">Verdana</option><option value="Trebuchet MS,sans-serif">Trebuchet MS</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Roboto,Arial,sans-serif">Roboto</option><option value="Poppins,Arial,sans-serif">Poppins</option><option value="Montserrat,Arial,sans-serif">Montserrat</option><option value="Oswald,Arial,sans-serif">Oswald</option><option value="Impact,sans-serif">Impact</option><option value="Courier New,monospace">Courier New</option><option value="Brush Script MT,cursive">Brush Script</option><option value="cursive">Cursive</option><option value="system-ui,sans-serif">System UI</option></select></div>
 <div><label>Text colour</label><input id="ins_color" type="color" value="#e8a0b8"></div>
 <div><label>Font size</label><select id="ins_size"><option value="">Keep current</option><option>14px</option><option>16px</option><option>18px</option><option>22px</option><option>26px</option><option>30px</option><option>36px</option><option>42px</option><option>48px</option><option>56px</option><option>64px</option></select></div>
@@ -203,7 +203,7 @@ function collectElementEdits(){
   const prior=edits[id]||{},style={...(prior.style||{})};
   if(selectedPreviewElement===el){
    if(!media)edits[id]={...prior,text:document.getElementById('ins_text').value,style};
-   else edits[id]={...prior,src:document.getElementById('ins_src').value,style};
+   else edits[id]={...prior,src:el.currentSrc||el.src||document.getElementById('ins_src').value,style};
    const f=document.getElementById('ins_font').value,c=document.getElementById('ins_color').value,s=document.getElementById('ins_size').value,w=document.getElementById('ins_weight').value;
    if(f)style.fontFamily=f;if(c)style.color=c;if(s)style.fontSize=s;if(w)style.fontWeight=w;
    const effect=document.getElementById('ins_effect').value;if(effect==='glow')style.textShadow='0 0 18px '+c;else if(effect==='shadow')style.textShadow='0 4px 14px rgba(0,0,0,.55)';else if(effect==='none')style.textShadow='none';
@@ -221,6 +221,35 @@ function buildLayoutControls(){
  const sections=[...doc.querySelectorAll('main > section')];
  sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';const pageKey=document.getElementById('editorPage').value;const pageVisibility=(content.section_visibility&&content.section_visibility[pageKey])||{};cb.checked=pageVisibility[i]===undefined?!sec.hidden:!!pageVisibility[i];sec.hidden=!cb.checked;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked;content.section_visibility=d.section_visibility};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
 }
+
+async function uploadInspectorMedia(file){
+ const status=document.getElementById('ins_upload_status');
+ if(!selectedPreviewElement){status.textContent='First select an image or video in the preview.';return}
+ const tag=selectedPreviewElement.tagName;
+ if(tag!=='IMG'&&tag!=='VIDEO'){status.textContent='Select an image or video in the preview first.';return}
+ const isVideo=file.type.startsWith('video/');
+ if((tag==='IMG'&& !file.type.startsWith('image/'))||(tag==='VIDEO'&&!isVideo)){status.textContent=tag==='IMG'?'Please choose an image file.':'Please choose a video file.';return}
+ if(file.size>100*1024*1024){status.textContent='File is too large. Please choose a file under 100 MB.';return}
+ status.textContent='Uploading file…';
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-'),path='editor/'+Date.now()+'-'+safe;
+ const {data,error}=await client.storage.from('studio-media').upload(path,file,{upsert:true,cacheControl:'3600',contentType:file.type||undefined});
+ if(error){status.textContent='Upload failed: '+error.message;return}
+ const {data:pub}=client.storage.from('studio-media').getPublicUrl(data.path);
+ selectedPreviewElement.src=pub.publicUrl;
+ if(tag==='VIDEO')selectedPreviewElement.load();
+ document.getElementById('ins_src').value=pub.publicUrl;
+ collectElementEdits();
+ status.textContent='Uploaded and added to preview. Tap Publish Live Website to make it live.';
+}
+const inspectorFile=document.getElementById('ins_file');
+inspectorFile.addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)uploadInspectorMedia(f)});
+const dropZone=document.getElementById('ins_drop');
+dropZone.addEventListener('click',()=>inspectorFile.click());
+dropZone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectorFile.click()}});
+['dragenter','dragover'].forEach(name=>dropZone.addEventListener(name,e=>{e.preventDefault();dropZone.style.background='#241b21'}));
+['dragleave','drop'].forEach(name=>dropZone.addEventListener(name,e=>{e.preventDefault();dropZone.style.background='transparent'}));
+dropZone.addEventListener('drop',e=>{const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)uploadInspectorMedia(f)});
+
 document.getElementById('applyElementEdit').onclick=()=>{
  if(!selectedPreviewElement){document.getElementById('inspectorStatus').textContent='First tap an item in the preview.';return}
  const el=selectedPreviewElement,media=el.tagName==='IMG'||el.tagName==='VIDEO';
