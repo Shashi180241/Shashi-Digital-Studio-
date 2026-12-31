@@ -32,6 +32,16 @@
    imgs('main .profile > img',c.founder_image||c.profile_image);
    if(c.name_extra){const h=document.querySelector('.founder-name');if(h){let x=document.getElementById('sds-name-extra');if(!x){x=document.createElement('p');x.id='sds-name-extra';x.className='lead';h.insertAdjacentElement('afterend',x)}x.textContent=c.name_extra}}
   }
+  const pageKey=is('home')?'home':is('portfolio')?'portfolio':is('services-booking')?'services':is('contact')?'contact':is('about-founder')?'founder':'';
+  if(pageKey&&c.element_edits){
+   const candidates=document.querySelectorAll('main h1,main h2,main h3,main p,main .lead,header img,.brand img,.hero-logo,main img,main video');
+   candidates.forEach((el,index)=>{
+    const edit=c.element_edits[pageKey+'-'+el.tagName.toLowerCase()+'-'+index];if(!edit)return;
+    if(typeof edit.text==='string'&&el.tagName!=='IMG'&&el.tagName!=='VIDEO')el.textContent=edit.text;
+    if(typeof edit.src==='string'&&edit.src.trim()&&(el.tagName==='IMG'||el.tagName==='VIDEO')){el.src=edit.src;if(el.tagName==='VIDEO')el.load()}
+    if(edit.style&&typeof edit.style==='object')Object.entries(edit.style).forEach(([key,value])=>{if(typeof value==='string')el.style[key]=value});
+   });
+  }
   const heading=document.querySelector('main h1');
   if(heading&&c.heading_size&&c.heading_size!=='inherit')heading.style.fontSize='clamp(30px,'+c.heading_size+',72px)';
   if(c.font_family&&c.font_family!=='inherit')document.body.style.fontFamily=c.font_family;
