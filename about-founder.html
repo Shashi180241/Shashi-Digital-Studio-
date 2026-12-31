@@ -55,6 +55,8 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
 .profile > img,.profile-copy{opacity:0;will-change:transform,opacity}
 .profile > img.sds-profile-in-left{animation:sdsProfileFromLeft .85s cubic-bezier(.2,.75,.25,1) both}
 .profile-copy.sds-profile-in-right{animation:sdsProfileFromRight .85s cubic-bezier(.2,.75,.25,1) both}
+.profile > img.sds-profile-in-right{animation:sdsProfileFromRight .85s cubic-bezier(.2,.75,.25,1) both}
+.profile-copy.sds-profile-in-left{animation:sdsProfileFromLeft .85s cubic-bezier(.2,.75,.25,1) both}
 .profile > img.sds-profile-out-left{animation:sdsProfileToLeft .65s ease both}
 .profile-copy.sds-profile-out-right{animation:sdsProfileToRight .65s ease both}
 .founder-name.sds-name-in{animation:sdsNameEnter .9s cubic-bezier(.2,.75,.25,1) both}
@@ -127,17 +129,19 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
   if(name){name.classList.remove('sds-name-in');void name.offsetWidth;name.classList.add('sds-name-in')}
   if(!photo||!copy)return;
   let lastY=window.scrollY,dir='down',busy=false;
-  const replay=(entering)=>{
-   photo.classList.remove('sds-profile-in-left','sds-profile-out-left');
-   copy.classList.remove('sds-profile-in-right','sds-profile-out-right');
+  const replay=(entering,direction)=>{
+   photo.classList.remove('sds-profile-in-left','sds-profile-in-right','sds-profile-out-left');
+   copy.classList.remove('sds-profile-in-right','sds-profile-in-left','sds-profile-out-right');
    void photo.offsetWidth;
-   if(entering){photo.classList.add('sds-profile-in-left');copy.classList.add('sds-profile-in-right')}
-   else{photo.classList.add('sds-profile-out-left');copy.classList.add('sds-profile-out-right')}
+   if(entering){
+    if(direction==='up'){photo.classList.add('sds-profile-in-left');copy.classList.add('sds-profile-in-right')}
+    else{photo.classList.add('sds-profile-in-right');copy.classList.add('sds-profile-in-left')}
+   }else{photo.classList.add('sds-profile-out-left');copy.classList.add('sds-profile-out-right')}
   };
   const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
    if(entry.target!==photo)return;
-   if(entry.isIntersecting){replay(true)}
-   else if(entry.boundingClientRect.top>0){replay(false)}
+   if(entry.isIntersecting){replay(true,dir)}
+   else if(entry.boundingClientRect.top>0){replay(false,dir)}
   }),{threshold:.18});
   io.observe(photo);
   const onScroll=()=>{const y=window.scrollY;dir=y<lastY?'up':'down';lastY=y};
@@ -147,8 +151,8 @@ footer{border-top:1px solid #33291a;padding:25px 0;text-align:center;color:var(-
   let wasVisible=false;
   const directionalObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
    const visible=entry.isIntersecting;
-   if(visible&&!wasVisible){replay(true);wasVisible=true}
-   else if(!visible&&wasVisible){replay(false);wasVisible=false}
+   if(visible&&!wasVisible){replay(true,dir);wasVisible=true}
+   else if(!visible&&wasVisible){replay(false,dir);wasVisible=false}
   }),{threshold:.2});
   directionalObserver.observe(photo);
  }catch(err){console.warn('Founder scroll animation unavailable',err)}
