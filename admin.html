@@ -38,11 +38,11 @@
 <label>Contact page heading</label><input id="ed_contact_heading"><label>Contact introduction</label><textarea id="ed_contact_intro"></textarea>
 <label>Founder page name</label><input id="ed_owner_name">
 <label>Founder role / extra line</label><input id="ed_owner_role">
-<label>Founder description</label><textarea id="ed_profile_bio"></textarea>
+<label>Founder description</label><textarea id="ed_profile_bio"></textarea><label>Extra text near your name</label><input id="ed_name_extra" placeholder="e.g. Photographer & Visual Storyteller">
 </div>
 <div class="editor-panel"><h2>Logo &amp; Photos</h2>
 <p class="hint">Paste a publicly accessible image URL. Direct uploads will be enabled after the secure Supabase Storage bucket is configured.</p>
-<label>Studio logo URL</label><input id="ed_logo_url" placeholder="https://...">
+<label>Studio logo URL</label><input id="ed_logo_url" placeholder="https://..."><label>Upload logo / photo / video</label><input id="ed_media_file" type="file" accept="image/*,video/mp4,video/webm"><select id="ed_media_target"><option value="logo_url">Use as Studio Logo</option><option value="profile_image">Use as Home Profile Photo</option><option value="founder_image">Use as Founder Photo</option><option value="intro_video">Use as Intro Video</option><option value="intro_poster">Use as Intro Poster</option></select><button type="button" id="uploadMedia">Upload Selected File</button><p id="uploadStatus" class="hint">Uploads need a public Supabase Storage bucket named studio-media.</p>
 <label>Homepage / profile photo URL</label><input id="ed_profile_image" placeholder="https://...">
 <label>Founder page photo URL</label><input id="ed_founder_image" placeholder="https://...">
 <label>Intro video URL (optional)</label><input id="ed_intro_video" placeholder="https://...mp4">
@@ -55,7 +55,7 @@
 <label>Photo animation</label><select id="ed_photo_animation"><option value="none">None</option><option value="fade">Fade</option><option value="zoom-in">Zoom In</option><option value="zoom-out">Zoom Out</option><option value="slide-left">Slide Left</option><option value="slide-right">Slide Right</option><option value="flip">Flip</option></select>
 <label>Section transition</label><select id="ed_section_transition"><option value="none">None</option><option value="fade">Fade</option><option value="slide-up">Slide Up</option><option value="zoom">Zoom</option></select>
 <label>Animation speed</label><select id="ed_animation_speed"><option value="0.6">Fast</option><option value="1">Normal</option><option value="1.5">Slow</option><option value="2">Very Slow</option></select>
-<label>Animation delay</label><select id="ed_animation_delay"><option value="0">No delay</option><option value="100">100 ms</option><option value="250">250 ms</option><option value="500">500 ms</option></select>
+<label>Animation delay</label><select id="ed_animation_delay"><option value="0">No delay</option><option value="100">100 ms</option><option value="250">250 ms</option><option value="500">500 ms</option></select><label>Text font</label><select id="ed_font_family"><option value="inherit">Website default</option><option value="Georgia,serif">Elegant Serif</option><option value="Arial,sans-serif">Clean Sans</option><option value="Trebuchet MS,sans-serif">Modern Rounded</option></select><label>Heading size</label><select id="ed_heading_size"><option value="inherit">Default</option><option value="32px">32 px</option><option value="40px">40 px</option><option value="48px">48 px</option><option value="56px">56 px</option><option value="64px">64 px</option></select><label>Text effect</label><select id="ed_text_effect"><option value="none">None</option><option value="glow">Pink Glow</option><option value="shadow">Soft Shadow</option></select>
 </div>
 </div>
 <div class="editor-actions"><button type="button" id="saveDraft">Save Draft</button><button type="button" id="publishWebsite">Publish Live Website</button><span id="editorStatus" class="hint" role="status"></span></div>
@@ -109,7 +109,7 @@ document.getElementById('clearProfilePhoto').onclick=()=>{document.getElementByI
 async function loadBookings(){const status=document.getElementById('statusPanel'),list=document.getElementById('bookingList');status.textContent='Loading bookings…';list.replaceChildren();const {data,error}=await client.from('bookings').select('*').order('created_at',{ascending:false});if(error){status.textContent='Could not load bookings: '+error.message;return}status.textContent=data.length?data.length+' booking enquiry/enquiries':'No booking enquiries yet.';document.getElementById('bookingCount').textContent=data.length+' total enquiries';data.forEach(row=>{const card=document.createElement('article');card.className='booking';const h=document.createElement('h3');h.textContent=row.customer_name+' — '+row.service;card.append(h);const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent='Phone: '+row.phone+'\nDate: '+(row.event_date||'Not provided')+'\nLocation: '+(row.event_location||'Not provided')+'\nMessage: '+(row.message||'')+'\nReceived: '+new Date(row.created_at).toLocaleString();card.append(p);const sel=document.createElement('select');['New','Confirmed','Rejected','Completed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=row.status;sel.onchange=async()=>{sel.disabled=true;const v=sel.value;const {error}=await client.from('bookings').update({status:v}).eq('id',row.id);sel.disabled=false;if(error){setNotice('Status update failed: '+error.message);sel.value=row.status}else{row.status=v;setNotice('Booking status updated')}};card.append(sel);list.append(card)})}
 document.getElementById('refreshBookings').onclick=loadBookings;document.getElementById('overviewRefresh').onclick=loadBookings;document.getElementById('viewBookings').onclick=()=>{tab('bookings');loadBookings()};document.getElementById('bookingCount').style.cursor='pointer';document.getElementById('bookingCount').title='Open booking enquiries';document.getElementById('bookingCount').onclick=()=>{tab('bookings');loadBookings()};
 
-const editorKeys={hero_heading:'ed_hero_heading',hero_intro:'ed_hero_intro',portfolio_heading:'ed_portfolio_heading',portfolio_intro:'ed_portfolio_intro',services_heading:'ed_services_heading',services_intro:'ed_services_intro',contact_heading:'ed_contact_heading',contact_intro:'ed_contact_intro',owner_name:'ed_owner_name',owner_role:'ed_owner_role',profile_bio:'ed_profile_bio',logo_url:'ed_logo_url',profile_image:'ed_profile_image',founder_image:'ed_founder_image',intro_video:'ed_intro_video',intro_poster:'ed_intro_poster',intro_mode:'ed_intro_mode',accent_color:'ed_accent_color',text_animation:'ed_text_animation',photo_animation:'ed_photo_animation',section_transition:'ed_section_transition',animation_speed:'ed_animation_speed',animation_delay:'ed_animation_delay'};
+const editorKeys={hero_heading:'ed_hero_heading',hero_intro:'ed_hero_intro',portfolio_heading:'ed_portfolio_heading',portfolio_intro:'ed_portfolio_intro',services_heading:'ed_services_heading',services_intro:'ed_services_intro',contact_heading:'ed_contact_heading',contact_intro:'ed_contact_intro',owner_name:'ed_owner_name',owner_role:'ed_owner_role',profile_bio:'ed_profile_bio',name_extra:'ed_name_extra',font_family:'ed_font_family',heading_size:'ed_heading_size',text_effect:'ed_text_effect',section_order:'ed_section_order',logo_url:'ed_logo_url',profile_image:'ed_profile_image',founder_image:'ed_founder_image',intro_video:'ed_intro_video',intro_poster:'ed_intro_poster',intro_mode:'ed_intro_mode',accent_color:'ed_accent_color',text_animation:'ed_text_animation',photo_animation:'ed_photo_animation',section_transition:'ed_section_transition',animation_speed:'ed_animation_speed',animation_delay:'ed_animation_delay'};
 const editorDefaults={portfolio_heading:'Portfolio',portfolio_intro:'A collection of moments captured with care.',services_heading:'Photography Services & Booking in Hyderabad',contact_heading:'Let’s Create Beautiful Memories',intro_mode:'off'};
 function editorRead(){const d={...editorDefaults,...content,...(content._draft||{})};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.value=d[k]??''})}
 const previewSelectors={
@@ -133,9 +133,28 @@ function enableClickToEdit(){
  const page=document.getElementById('editorPage').value,map=previewSelectors[page]||{};
  Object.entries(map).forEach(([key,selector])=>{const el=doc.querySelector(selector);if(!el)return;el.style.cursor='text';el.title='Click to edit this text';el.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();el.contentEditable='true';el.focus();const field=document.getElementById(editorKeys[key]);el.addEventListener('blur',()=>{if(field)field.value=el.textContent;el.contentEditable='false'},{once:true})})});
 }
-document.getElementById('sitePreview').addEventListener('load',()=>{applyEditorPreview();enableClickToEdit()});
+document.getElementById('sitePreview').addEventListener('load',()=>{applyEditorPreview();enableClickToEdit();buildLayoutControls()});
 Object.values(editorKeys).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',applyEditorPreview)});
-function editorCollect(){const d={...content};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)d[k]=el.value});return d}
+
+function buildLayoutControls(){
+ const frame=document.getElementById('sitePreview'),doc=frame.contentDocument,host=document.getElementById('layoutControls');if(!doc||!host)return;host.replaceChildren();
+ const sections=[...doc.querySelectorAll('main > section')];
+ sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!sec.hidden;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
+}
+document.getElementById('refreshLayout').onclick=buildLayoutControls;
+document.getElementById('uploadMedia').onclick=async()=>{
+ const file=document.getElementById('ed_media_file').files[0],status=document.getElementById('uploadStatus');
+ if(!file){status.textContent='Choose a file first.';return}
+ status.textContent='Uploading…';
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-'),path=Date.now()+'-'+safe;
+ const {data,error}=await client.storage.from('studio-media').upload(path,file,{upsert:true,cacheControl:'3600'});
+ if(error){status.textContent='Upload unavailable: '+error.message+'. Confirm the public studio-media bucket and upload policy in Supabase Storage.';return}
+ const {data:pub}=client.storage.from('studio-media').getPublicUrl(data.path);
+ const target=document.getElementById('ed_media_target').value,field=document.getElementById(editorKeys[target]);
+ if(field){field.value=pub.publicUrl;field.dispatchEvent(new Event('input'))}
+ status.textContent='Upload complete. Save Draft or Publish to apply it.';
+};
+\nfunction editorCollect(){const d={...content};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)d[k]=el.value});return d}
 document.getElementById('editorPage').onchange=e=>{document.getElementById('sitePreview').src=({home:'index.html',portfolio:'portfolio.html',services:'services-booking.html',contact:'contact.html',founder:'about-founder.html'})[e.target.value]+'?editorpreview='+Date.now()};
 document.getElementById('reloadEditorPreview').onclick=()=>{const e=document.getElementById('editorPage');e.dispatchEvent(new Event('change'))};
 document.getElementById('saveDraft').onclick=async()=>{const d=editorCollect();const {error}=await client.from('site_content').upsert({id:1,content:{...content,_draft:d}},{onConflict:'id'});document.getElementById('editorStatus').textContent=error?'Draft save failed: '+error.message:'Draft saved privately. Publish when ready.'};
