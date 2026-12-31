@@ -247,5 +247,6 @@ try{
 <script id="sds-mobile-navigation">
 (function(){function setup(){document.querySelectorAll('header .nav').forEach(function(bar){var nav=bar.querySelector('nav');if(!nav||bar.querySelector('.mobile-nav-toggle'))return;var btn=document.createElement('button');btn.type='button';btn.className='mobile-nav-toggle';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');btn.innerHTML='☰';btn.addEventListener('click',function(){var open=nav.classList.toggle('mobile-nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');btn.innerHTML=open?'×':'☰'});bar.insertBefore(btn,nav)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();
 </script>
+<script src="site-editor.js"></script>
 </body>
 </html>
