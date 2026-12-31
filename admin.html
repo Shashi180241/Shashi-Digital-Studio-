@@ -1,78 +1,35 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b0b0b">
-<title>Admin Login | Shashi Digital Studio</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Owner Dashboard | Shashi Digital Studio</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0b0b;--panel:#171317;--pink:#e8a0b8;--muted:#b8b1a3}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,#291b23,var(--bg) 65%);color:#f5f0e6;font:16px Arial,sans-serif}
-main{width:min(440px,100%);padding:30px;background:var(--panel);border:1px solid #593342;border-radius:16px;box-shadow:0 20px 70px #0008}
-h1{margin:0 0 6px;color:var(--pink);font:32px Georgia,serif}p{color:var(--muted);line-height:1.5}
-label{display:block;margin:18px 0 7px;color:#e8dce1;font-size:13px}
-input{width:100%;padding:13px;border:1px solid #59414b;border-radius:8px;background:#0d0b0c;color:white;font:inherit}
-button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;background:var(--pink);color:#160d11;font-weight:700;font-size:15px;cursor:pointer}
-#status{min-height:24px;margin-top:15px;font-size:13px;color:var(--pink);overflow-wrap:anywhere}
-#panel{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{width:auto;margin:0;padding:9px 14px}.muted{color:var(--muted);font-size:13px}
-</style>
-</head>
-<body>
-<main>
-<section id="login">
-<h1>Shashi Digital Studio</h1>
-<p>Private owner dashboard</p>
-<form id="loginForm">
-<label for="email">Owner email</label>
-<input id="email" type="email" autocomplete="username" required>
-<label for="password">Password</label>
-<input id="password" type="password" autocomplete="current-password" required>
-<button type="submit">Sign in</button>
-</form>
-<div id="status" role="status"></div>
-<p class="muted">Owner access only. Your password is sent directly to Supabase Auth and is not stored in this page.</p>
-</section>
-<section id="panel">
-<div class="top"><h1>Dashboard</h1><button id="logout" type="button">Sign out</button></div>
-<p>Booking enquiries</p>
-<div id="statusPanel" role="status" aria-live="polite"></div>
-<div id="bookingList"></div>
-<button id="refreshBookings" type="button">Refresh bookings</button>
-</section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script>
-const client=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
-const login=document.getElementById('login'),panel=document.getElementById('panel'),status=document.getElementById('status');
-const statusPanel=document.getElementById('statusPanel'),bookingList=document.getElementById('bookingList');
-function showSession(session){login.style.display=session?'none':'block';panel.style.display=session?'block':'none';if(session)loadBookings();}
-client.auth.getSession().then(({data})=>showSession(data.session));
-client.auth.onAuthStateChange((_event,session)=>showSession(session));
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();status.textContent='Signing in…';
- const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
- status.textContent=error?error.message:'';
-});
-document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();status.textContent='';});
-document.getElementById('refreshBookings').addEventListener('click',loadBookings);
-async function loadBookings(){
- statusPanel.textContent='Loading bookings…';bookingList.replaceChildren();
- const {data,error}=await client.from('bookings').select('*').order('created_at',{ascending:false});
- if(error){statusPanel.textContent='Could not load bookings: '+error.message;return;}
- statusPanel.textContent=data.length?data.length+' booking enquiry/enquiries':'No booking enquiries yet.';
- data.forEach(row=>{
-  const card=document.createElement('article');card.style.cssText='margin:14px 0;padding:16px;border:1px solid #59414b;border-radius:10px;background:#171317';
-  const title=document.createElement('h2');title.style.cssText='color:#e8a0b8;font:20px Georgia,serif;margin:0 0 8px';title.textContent=row.customer_name+' — '+row.service;card.append(title);
-  const details=document.createElement('p');details.style.cssText='white-space:pre-wrap;color:#ddd;line-height:1.6';details.textContent='Phone: '+row.phone+'\nDate: '+(row.event_date||'Not provided')+'\nLocation: '+(row.event_location||'Not provided')+'\nMessage: '+(row.message||'')+'\nReceived: '+new Date(row.created_at).toLocaleString();card.append(details);
-  const label=document.createElement('label');label.textContent='Status';label.style.cssText='display:block;margin:8px 0';
-  const select=document.createElement('select');select.style.cssText='padding:10px;background:#0d0b0c;color:white;border:1px solid #59414b;border-radius:6px';
-  ['New','Confirmed','Rejected','Completed'].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;select.append(option);});
-  select.value=row.status;select.addEventListener('change',async()=>{select.disabled=true;const {error}=await client.from('bookings').update({status:select.value}).eq('id',row.id);select.disabled=false;if(error){statusPanel.textContent='Update failed: '+error.message;select.value=row.status;}else{row.status=select.value;statusPanel.textContent='Booking status updated.';}});
-  label.append(select);card.append(label);bookingList.append(card);
- });
-}
-</script>
-</body>
-</html>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#171317;--pink:#e8a0b8;--muted:#b8b1a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f0e6;font:15px Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1180px;margin:auto;padding:22px}.brand{color:var(--pink);font:28px Georgia,serif}.muted{color:var(--muted)}#login{max-width:420px;margin:10vh auto;padding:28px;background:var(--panel);border:1px solid #593342;border-radius:16px}label{display:block;margin:15px 0 6px;color:#e8dce1;font-size:13px}input,textarea{width:100%;padding:12px;border:1px solid #59414b;border-radius:8px;background:#0d0b0c;color:white}textarea{min-height:100px}button{padding:11px 16px;border:0;border-radius:8px;background:var(--pink);color:#160d11;font-weight:700}.primary{margin-top:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.top button,.nav button{width:auto}.layout{display:grid;grid-template-columns:220px 1fr;gap:22px;margin-top:24px}.nav{display:grid;align-content:start;gap:8px}.nav button{background:#211820;color:#f5f0e6;text-align:left}.nav button.active{background:var(--pink);color:#160d11}.content{min-width:0;background:var(--panel);border:1px solid #49313c;border-radius:14px;padding:24px}.tab{display:none}.tab.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{padding:18px;border:1px solid #49313c;border-radius:10px;margin:12px 0}.booking{padding:16px;border:1px solid #49313c;border-radius:10px;margin:12px 0}.booking select{padding:9px;background:#0d0b0c;color:white;border:1px solid #59414b;border-radius:6px}.hint{font-size:13px;color:var(--muted)}#notice{min-height:22px;color:var(--pink);margin:10px 0}@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{grid-template-columns:1fr 1fr}.content{padding:16px}.grid{grid-template-columns:1fr}.shell{padding:14px}}
+</style></head><body>
+<section id="login"><div class="brand">Shashi Digital Studio</div><p class="muted">Private owner dashboard</p><form id="loginForm"><label for="email">Owner email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">Sign in</button></form><div id="loginStatus" role="status"></div></section>
+<div id="app" class="shell" hidden><header class="top"><div><div class="brand">Shashi Digital Studio</div><div class="muted">OWNER CONTROL PANEL</div></div><button id="logout">Sign out</button></header>
+<div class="layout"><nav class="nav" aria-label="Dashboard sections"><button class="active" data-tab="overview">Overview</button><button data-tab="profile">My Profile</button><button data-tab="website">Website Content</button><button data-tab="design">Design Settings</button><button data-tab="bookings">Bookings</button></nav>
+<main class="content"><div id="notice" role="status" aria-live="polite"></div>
+<section id="overview" class="tab active"><h1>Welcome, Shashindar</h1><p class="muted">Your private studio control panel.</p><div class="stat"><h2>Bookings</h2><div id="bookingCount">Loading…</div><button id="overviewRefresh">Refresh bookings</button></div><div class="stat"><h2>Website</h2><p class="muted">Edit your profile, homepage text and accent colour from the sections on the left. Saved content is loaded by the public homepage.</p></div></section>
+<section id="profile" class="tab"><h1>My Profile</h1><div class="grid"><div><label>Full name</label><input id="owner_name"></div><div><label>Designation</label><input id="owner_role"></div></div><label>Short profile description</label><textarea id="profile_bio"></textarea><label>Profile photo URL (optional)</label><input id="profile_image" placeholder="https://..."><p class="hint">Photo URL must be a publicly accessible image link. Existing site photo remains if left blank.</p><button class="primary" id="saveProfile">Save Profile</button></section>
+<section id="website" class="tab"><h1>Website Content</h1><label>Homepage main heading</label><input id="hero_heading"><label>Homepage introduction</label><textarea id="hero_intro"></textarea><label>About section heading</label><input id="about_heading"><label>About section text</label><textarea id="about_text"></textarea><label>Studio tagline</label><input id="tagline"><button class="primary" id="saveWebsite">Save Website Content</button></section>
+<section id="design" class="tab"><h1>Design Settings</h1><label>Accent colour</label><input id="accent_color" type="color" value="#e8a0b8"><p class="hint">This colour is applied to the public homepage accents.</p><button class="primary" id="saveDesign">Save Design</button></section>
+<section id="bookings" class="tab"><h1>Booking Enquiries</h1><p class="muted">Customer enquiries and their current status.</p><div id="statusPanel"></div><div id="bookingList"></div><button id="refreshBookings">Refresh bookings</button></section>
+</main></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script>
+const client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+const login=document.getElementById('login'),app=document.getElementById('app'),notice=document.getElementById('notice');
+const defaults={owner_name:'Shashindar Kethavath',owner_role:'Founder & Owner · Photographer',profile_bio:'Photographer and visual storyteller at Shashi Digital Studio.',profile_image:'',hero_heading:'Every moment. Forever.',hero_intro:'Capturing your beautiful moments with creativity, care and timeless storytelling.',about_heading:'Meet the photographer',about_text:'Every photograph holds a feeling, a memory and a story worth keeping. My goal is to capture your moments naturally and beautifully.',tagline:'Capturing Moments, Creating Memories.',accent_color:'#e8a0b8'};
+let content={...defaults};
+function setNotice(s){notice.textContent=s}
+function tab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+async function loadContent(){const {data,error}=await client.from('site_content').select('content').eq('id',1).maybeSingle();if(error){setNotice('Content table setup is required: '+error.message);return}content={...defaults,...(data?.content||{})};Object.keys(defaults).forEach(k=>{const el=document.getElementById(k);if(el)el.value=content[k]??''})}
+async function save(keys){keys.forEach(k=>{const el=document.getElementById(k);if(el)content[k]=el.value});const {error}=await client.from('site_content').upsert({id:1,content},{onConflict:'id'});setNotice(error?'Save failed: '+error.message:'Saved. Public homepage will show the updated content after refresh.')}
+document.getElementById('saveProfile').onclick=()=>save(['owner_name','owner_role','profile_bio','profile_image']);
+document.getElementById('saveWebsite').onclick=()=>save(['hero_heading','hero_intro','about_heading','about_text','tagline']);
+document.getElementById('saveDesign').onclick=()=>save(['accent_color']);
+async function loadBookings(){const status=document.getElementById('statusPanel'),list=document.getElementById('bookingList');status.textContent='Loading bookings…';list.replaceChildren();const {data,error}=await client.from('bookings').select('*').order('created_at',{ascending:false});if(error){status.textContent='Could not load bookings: '+error.message;return}status.textContent=data.length?data.length+' booking enquiry/enquiries':'No booking enquiries yet.';document.getElementById('bookingCount').textContent=data.length+' total enquiries';data.forEach(row=>{const card=document.createElement('article');card.className='booking';const h=document.createElement('h3');h.textContent=row.customer_name+' — '+row.service;card.append(h);const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent='Phone: '+row.phone+'\nDate: '+(row.event_date||'Not provided')+'\nLocation: '+(row.event_location||'Not provided')+'\nMessage: '+(row.message||'')+'\nReceived: '+new Date(row.created_at).toLocaleString();card.append(p);const sel=document.createElement('select');['New','Confirmed','Rejected','Completed'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=row.status;sel.onchange=async()=>{sel.disabled=true;const v=sel.value;const {error}=await client.from('bookings').update({status:v}).eq('id',row.id);sel.disabled=false;if(error){setNotice('Status update failed: '+error.message);sel.value=row.status}else{row.status=v;setNotice('Booking status updated')}};card.append(sel);list.append(card)})}
+document.getElementById('refreshBookings').onclick=loadBookings;document.getElementById('overviewRefresh').onclick=loadBookings;
+function showSession(session){login.hidden=!!session;app.hidden=!session;if(session){loadContent();loadBookings()}}
+client.auth.getSession().then(({data})=>showSession(data.session));client.auth.onAuthStateChange((_e,s)=>showSession(s));
+document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('loginStatus');s.textContent='Signing in…';const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});s.textContent=error?error.message:''});
+document.getElementById('logout').onclick=async()=>{await client.auth.signOut()};
+</script></body></html>
