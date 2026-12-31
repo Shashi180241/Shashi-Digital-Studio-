@@ -659,16 +659,18 @@ window.addEventListener('load',()=>{
   if(error||!data?.content)return;
   const c=data.content,root=document.documentElement;
   if(c.accent_color)root.style.setProperty('--pink',c.accent_color);
-  const h=document.querySelector('.hero-content h1');if(h&&c.hero_heading)h.textContent=c.hero_heading;
-  const lead=document.querySelector('.hero-content .lead');if(lead&&c.hero_intro)lead.textContent=c.hero_intro;
+  const paint=(selector,key)=>{const el=document.querySelector(selector);if(el&&c[key])el.style.color=c[key]};
+  paint('.brand span','brand_color');
+  const h=document.querySelector('.hero-content h1');if(h&&c.hero_heading)h.textContent=c.hero_heading;if(h)h.style.color=c.hero_heading_color||'';
+  const lead=document.querySelector('.hero-content .lead');if(lead&&c.hero_intro)lead.textContent=c.hero_intro;if(lead)lead.style.color=c.hero_intro_color||'';
   const about=document.querySelector('section .wrap.two');if(about){
-   const title=about.querySelector('h2');if(title&&c.about_heading)title.textContent=c.about_heading;
-   const name=about.querySelector('h3');if(name&&c.owner_name)name.textContent='Hi, I’m '+c.owner_name+'.';
-   const role=about.querySelector('.muted');if(role&&c.owner_role)role.textContent=c.owner_role;
-   const ps=about.querySelectorAll('p');if(ps[1]&&c.about_text)ps[1].textContent=c.about_text;
-   const img=about.querySelector('img');if(img&&c.profile_image)img.src=c.profile_image;
+   const title=about.querySelector('h2');if(title&&c.about_heading)title.textContent=c.about_heading;if(title)title.style.color=c.about_heading_color||'';
+   const name=about.querySelector('h3');if(name&&c.owner_name)name.textContent='Hi, I’m '+c.owner_name+'.';if(name)name.style.color=c.owner_name_color||'';
+   const role=about.querySelector('.muted');if(role&&c.owner_role)role.textContent=c.owner_role;if(role)role.style.color=c.owner_role_color||'';
+   const ps=about.querySelectorAll('p');if(ps[1]&&c.about_text)ps[1].textContent=c.about_text;if(ps[1])ps[1].style.color=c.about_text_color||'';
+   const img=about.querySelector('img');if(img)img.src=c.profile_image||'shashi-photographer.webp';
   }
-  const tagline=document.querySelector('main section:nth-of-type(3) h2');if(tagline&&c.tagline)tagline.textContent=c.tagline;
+  const tagline=document.querySelector('main section:nth-of-type(3) h2');if(tagline&&c.tagline)tagline.textContent=c.tagline;if(tagline)tagline.style.color=c.tagline_color||'';
  }catch(e){console.warn('Site content could not be loaded',e)}
 })();
 </script>
