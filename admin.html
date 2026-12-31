@@ -57,6 +57,7 @@
 <label>Animation speed</label><select id="ed_animation_speed"><option value="0.6">Fast</option><option value="1">Normal</option><option value="1.5">Slow</option><option value="2">Very Slow</option></select>
 <label>Animation delay</label><select id="ed_animation_delay"><option value="0">No delay</option><option value="100">100 ms</option><option value="250">250 ms</option><option value="500">500 ms</option></select><label>Text font</label><select id="ed_font_family"><option value="inherit">Website default</option><option value="Georgia,serif">Elegant Serif</option><option value="Arial,sans-serif">Clean Sans</option><option value="Trebuchet MS,sans-serif">Modern Rounded</option></select><label>Heading size</label><select id="ed_heading_size"><option value="inherit">Default</option><option value="32px">32 px</option><option value="40px">40 px</option><option value="48px">48 px</option><option value="56px">56 px</option><option value="64px">64 px</option></select><label>Text effect</label><select id="ed_text_effect"><option value="none">None</option><option value="glow">Pink Glow</option><option value="shadow">Soft Shadow</option></select>
 </div>
+<div class="editor-panel"><h2>Page Layout</h2><p class="hint">Hide or show sections on the selected page. You can also enter a section order below.</p><div id="layoutControls"></div><label>Section order (numbers separated by commas)</label><input id="ed_section_order" placeholder="1,2,3,4"><button type="button" id="refreshLayout">Load page sections</button></div>
 </div>
 <div class="editor-actions"><button type="button" id="saveDraft">Save Draft</button><button type="button" id="publishWebsite">Publish Live Website</button><span id="editorStatus" class="hint" role="status"></span></div>
 </section>
@@ -154,7 +155,7 @@ document.getElementById('uploadMedia').onclick=async()=>{
  if(field){field.value=pub.publicUrl;field.dispatchEvent(new Event('input'))}
  status.textContent='Upload complete. Save Draft or Publish to apply it.';
 };
-\nfunction editorCollect(){const d={...content};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)d[k]=el.value});return d}
+function editorCollect(){const d={...content};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)d[k]=el.value});return d}
 document.getElementById('editorPage').onchange=e=>{document.getElementById('sitePreview').src=({home:'index.html',portfolio:'portfolio.html',services:'services-booking.html',contact:'contact.html',founder:'about-founder.html'})[e.target.value]+'?editorpreview='+Date.now()};
 document.getElementById('reloadEditorPreview').onclick=()=>{const e=document.getElementById('editorPage');e.dispatchEvent(new Event('change'))};
 document.getElementById('saveDraft').onclick=async()=>{const d=editorCollect();const {error}=await client.from('site_content').upsert({id:1,content:{...content,_draft:d}},{onConflict:'id'});document.getElementById('editorStatus').textContent=error?'Draft save failed: '+error.message:'Draft saved privately. Publish when ready.'};
