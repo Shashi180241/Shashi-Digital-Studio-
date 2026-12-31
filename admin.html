@@ -166,8 +166,8 @@ function enableClickToEdit(){
   el.style.cursor='pointer';el.title='Tap to edit this item';
   el.addEventListener('click',ev=>{
    ev.preventDefault();ev.stopPropagation();
-   if(selectedPreviewElement)selectedPreviewElement.style.outline='';
-   selectedPreviewElement=el;el.style.outline='2px dashed #e8a0b8';el.style.outlineOffset='3px';
+   if(selectedPreviewElement){selectedPreviewElement.style.outline='none';selectedPreviewElement.style.outlineOffset='0';}
+   selectedPreviewElement=el;el.style.outline='none';el.style.outlineOffset='0';
    el.dataset.sdsEditId=page+'-'+el.tagName.toLowerCase()+'-'+index;
    const isMedia=el.tagName==='IMG'||el.tagName==='VIDEO';
    document.getElementById('inspectorTitle').textContent=(isMedia?'Editing '+el.tagName.toLowerCase():'Editing text')+' — '+el.tagName.toLowerCase();
