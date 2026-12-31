@@ -114,11 +114,11 @@ const editorKeys={hero_heading:'ed_hero_heading',hero_intro:'ed_hero_intro',port
 const editorDefaults={portfolio_heading:'Portfolio',portfolio_intro:'A collection of moments captured with care.',services_heading:'Photography Services & Booking in Hyderabad',contact_heading:'Let’s Create Beautiful Memories',intro_mode:'off'};
 function editorRead(){const d={...editorDefaults,...content,...(content._draft||{})};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.value=d[k]??''})}
 const previewSelectors={
-home:{hero_heading:'main .hero h1',hero_intro:'main .hero p'},
-portfolio:{portfolio_heading:'main h1',portfolio_intro:'main .lead'},
+home:{hero_heading:'main .hero-content h1',hero_intro:'main .hero-content .lead',name_extra:'main .wrap.two h3'},
+portfolio:{portfolio_heading:'main .page-title',portfolio_intro:'main .reveal > p.muted'},
 services:{services_heading:'main h1',services_intro:'main .reveal > p.muted'},
 contact:{contact_heading:'main h1',contact_intro:'main .lead'},
-founder:{owner_name:'main h1',owner_role:'main .hero .lead',profile_bio:'main .profile-copy p:first-of-type'}
+founder:{owner_name:'main .founder-name',owner_role:'main .hero .lead',profile_bio:'main .profile-copy p:first-of-type',name_extra:'main .profile-copy h2'}
 };
 function applyEditorPreview(){
  const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc)return;
@@ -127,7 +127,7 @@ function applyEditorPreview(){
  if(d.logo_url)doc.querySelectorAll('header .brand img,.brand img').forEach(el=>el.src=d.logo_url);
  if(page==='founder'&&d.founder_image){const img=doc.querySelector('main .profile img');if(img)img.src=d.founder_image}
  if(page==='home'&&d.profile_image){const img=doc.querySelector('main .about img,main .profile img');if(img)img.src=d.profile_image}
- if(d.accent_color)doc.documentElement.style.setProperty('--pink',d.accent_color);
+ if(d.accent_color)doc.documentElement.style.setProperty('--pink',d.accent_color);\n const heading=doc.querySelector('main h1');if(heading&&d.heading_size&&d.heading_size!=='inherit')heading.style.fontSize=d.heading_size;\n if(d.font_family)doc.body.style.fontFamily=d.font_family;\n if(d.text_effect==='glow'&&heading)heading.style.textShadow='0 0 18px '+(d.accent_color||'#e8a0b8');else if(d.text_effect==='shadow'&&heading)heading.style.textShadow='0 5px 18px #000';
 }
 function enableClickToEdit(){
  const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc||doc.__sdsEditorReady)return;doc.__sdsEditorReady=true;
@@ -140,7 +140,7 @@ Object.values(editorKeys).forEach(id=>{const el=document.getElementById(id);if(e
 function buildLayoutControls(){
  const frame=document.getElementById('sitePreview'),doc=frame.contentDocument,host=document.getElementById('layoutControls');if(!doc||!host)return;host.replaceChildren();
  const sections=[...doc.querySelectorAll('main > section')];
- sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!sec.hidden;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
+ sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!sec.hidden;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked;content.section_visibility=d.section_visibility};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
 }
 document.getElementById('refreshLayout').onclick=buildLayoutControls;
 document.getElementById('uploadMedia').onclick=async()=>{
@@ -159,7 +159,7 @@ function editorCollect(){const d={...content};Object.entries(editorKeys).forEach
 document.getElementById('editorPage').onchange=e=>{document.getElementById('sitePreview').src=({home:'index.html',portfolio:'portfolio.html',services:'services-booking.html',contact:'contact.html',founder:'about-founder.html'})[e.target.value]+'?editorpreview='+Date.now()};
 document.getElementById('reloadEditorPreview').onclick=()=>{const e=document.getElementById('editorPage');e.dispatchEvent(new Event('change'))};
 document.getElementById('saveDraft').onclick=async()=>{const d=editorCollect();const {error}=await client.from('site_content').upsert({id:1,content:{...content,_draft:d}},{onConflict:'id'});document.getElementById('editorStatus').textContent=error?'Draft save failed: '+error.message:'Draft saved privately. Publish when ready.'};
-document.getElementById('publishWebsite').onclick=async()=>{const d=editorCollect();delete d._draft;const {error}=await client.from('site_content').upsert({id:1,content:d},{onConflict:'id'});if(error){document.getElementById('editorStatus').textContent='Publish failed: '+error.message;return}content=d;document.getElementById('editorStatus').textContent='Published. Refresh the public website to see the changes.';document.getElementById('sitePreview').dispatchEvent(new Event('load'))};
+document.getElementById('publishWebsite').onclick=async()=>{const d=editorCollect();delete d._draft;const order=(document.getElementById('ed_section_order').value||'').split(',').map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0);if(order.length)d.section_order={[document.getElementById('editorPage').value]:order};const {error}=await client.from('site_content').upsert({id:1,content:d},{onConflict:'id'});if(error){document.getElementById('editorStatus').textContent='Publish failed: '+error.message;return}content=d;document.getElementById('editorStatus').textContent='Published. Refresh the public website to see the changes.';document.getElementById('sitePreview').dispatchEvent(new Event('load'))};
 
 function showSession(session){login.hidden=!!session;app.hidden=!session;if(session){loadContent().then(editorRead);loadBookings()}}
 client.auth.getSession().then(({data})=>showSession(data.session));client.auth.onAuthStateChange((_e,s)=>showSession(s));
