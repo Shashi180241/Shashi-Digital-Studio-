@@ -112,6 +112,29 @@ document.getElementById('refreshBookings').onclick=loadBookings;document.getElem
 const editorKeys={hero_heading:'ed_hero_heading',hero_intro:'ed_hero_intro',portfolio_heading:'ed_portfolio_heading',portfolio_intro:'ed_portfolio_intro',services_heading:'ed_services_heading',contact_heading:'ed_contact_heading',owner_name:'ed_owner_name',owner_role:'ed_owner_role',profile_bio:'ed_profile_bio',logo_url:'ed_logo_url',profile_image:'ed_profile_image',founder_image:'ed_founder_image',intro_video:'ed_intro_video',intro_poster:'ed_intro_poster',intro_mode:'ed_intro_mode',accent_color:'ed_accent_color',text_animation:'ed_text_animation',photo_animation:'ed_photo_animation',section_transition:'ed_section_transition',animation_speed:'ed_animation_speed',animation_delay:'ed_animation_delay'};
 const editorDefaults={portfolio_heading:'Portfolio',portfolio_intro:'A collection of moments captured with care.',services_heading:'Photography Services & Booking in Hyderabad',contact_heading:'Let’s Create Beautiful Memories',intro_mode:'off'};
 function editorRead(){const d={...editorDefaults,...content,...(content._draft||{})};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.value=d[k]??''})}
+const previewSelectors={
+home:{hero_heading:'main .hero h1',hero_intro:'main .hero p'},
+portfolio:{portfolio_heading:'main h1',portfolio_intro:'main .lead'},
+services:{services_heading:'main h1'},
+contact:{contact_heading:'main h1'},
+founder:{owner_name:'main h1',owner_role:'main .hero .lead',profile_bio:'main .profile-copy p:first-of-type'}
+};
+function applyEditorPreview(){
+ const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc)return;
+ const page=document.getElementById('editorPage').value,d=editorCollect(),map=previewSelectors[page]||{};
+ Object.entries(map).forEach(([key,selector])=>{const el=doc.querySelector(selector),field=document.getElementById(editorKeys[key]);if(el&&field&&field.value)el.textContent=field.value});
+ if(d.logo_url)doc.querySelectorAll('header .brand img,.brand img').forEach(el=>el.src=d.logo_url);
+ if(page==='founder'&&d.founder_image){const img=doc.querySelector('main .profile img');if(img)img.src=d.founder_image}
+ if(page==='home'&&d.profile_image){const img=doc.querySelector('main .about img,main .profile img');if(img)img.src=d.profile_image}
+ if(d.accent_color)doc.documentElement.style.setProperty('--pink',d.accent_color);
+}
+function enableClickToEdit(){
+ const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc||doc.__sdsEditorReady)return;doc.__sdsEditorReady=true;
+ const page=document.getElementById('editorPage').value,map=previewSelectors[page]||{};
+ Object.entries(map).forEach(([key,selector])=>{const el=doc.querySelector(selector);if(!el)return;el.style.cursor='text';el.title='Click to edit this text';el.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();el.contentEditable='true';el.focus();const field=document.getElementById(editorKeys[key]);el.addEventListener('blur',()=>{if(field)field.value=el.textContent;el.contentEditable='false'},{once:true})})});
+}
+document.getElementById('sitePreview').addEventListener('load',()=>{applyEditorPreview();enableClickToEdit()});
+Object.values(editorKeys).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',applyEditorPreview)});
 function editorCollect(){const d={...content};Object.entries(editorKeys).forEach(([k,id])=>{const el=document.getElementById(id);if(el)d[k]=el.value});return d}
 document.getElementById('editorPage').onchange=e=>{document.getElementById('sitePreview').src=({home:'index.html',portfolio:'portfolio.html',services:'services-booking.html',contact:'contact.html',founder:'about-founder.html'})[e.target.value]+'?editorpreview='+Date.now()};
 document.getElementById('reloadEditorPreview').onclick=()=>{const e=document.getElementById('editorPage');e.dispatchEvent(new Event('change'))};
