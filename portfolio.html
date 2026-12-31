@@ -445,5 +445,6 @@ try{
 <script id="portfolio-filter-controller">
 document.querySelectorAll('#portfolio-filters .portfolio-filter').forEach(function(btn){btn.addEventListener('click',function(){var filter=btn.dataset.filter;document.querySelectorAll('#portfolio-filters .portfolio-filter').forEach(function(b){b.classList.toggle('active',b===btn)});document.querySelectorAll('.gallery figure').forEach(function(card){card.hidden=filter!=='all'&&card.dataset.category!==filter})})});
 </script>
+<script src="site-editor.js"></script>
 </body>
 </html>
