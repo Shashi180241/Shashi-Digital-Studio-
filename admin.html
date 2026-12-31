@@ -27,6 +27,22 @@
 <p class="muted">Edit the website content, preview the page, save a draft, then publish your changes.</p>
 <div class="editor-toolbar"><label for="editorPage">Choose page</label><select id="editorPage"><option value="home">Home</option><option value="portfolio">Portfolio</option><option value="services">Services &amp; Booking</option><option value="contact">Contact</option><option value="founder">Founder</option></select><button type="button" id="reloadEditorPreview">Refresh Preview</button></div>
 <div class="editor-preview"><iframe id="sitePreview" title="Website live preview" src="index.html"></iframe></div>
+<div class="editor-panel" id="elementInspector" style="margin-top:14px">
+<h2 id="inspectorTitle">Tap an item in the preview to edit it</h2>
+<p class="hint">Previewలో logo, text, photo లేదా video మీద tap చేసి ఇక్కడ settings మార్చు.</p>
+<div class="grid">
+<div><label>Text content</label><textarea id="ins_text" rows="2" placeholder="Selected text"></textarea></div>
+<div><label>Replace image / video URL</label><input id="ins_src" placeholder="Paste media URL"></div>
+<div><label>Font family</label><select id="ins_font"><option value="">Keep current</option><option value="Georgia,serif">Georgia</option><option value="Palatino Linotype,Book Antiqua,serif">Palatino</option><option value="Times New Roman,serif">Times New Roman</option><option value="Garamond,serif">Garamond</option><option value="Baskerville,serif">Baskerville</option><option value="Arial,sans-serif">Arial</option><option value="Helvetica,sans-serif">Helvetica</option><option value="Verdana,sans-serif">Verdana</option><option value="Trebuchet MS,sans-serif">Trebuchet MS</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Roboto,Arial,sans-serif">Roboto</option><option value="Poppins,Arial,sans-serif">Poppins</option><option value="Montserrat,Arial,sans-serif">Montserrat</option><option value="Oswald,Arial,sans-serif">Oswald</option><option value="Impact,sans-serif">Impact</option><option value="Courier New,monospace">Courier New</option><option value="Brush Script MT,cursive">Brush Script</option><option value="cursive">Cursive</option><option value="system-ui,sans-serif">System UI</option></select></div>
+<div><label>Text colour</label><input id="ins_color" type="color" value="#e8a0b8"></div>
+<div><label>Font size</label><select id="ins_size"><option value="">Keep current</option><option>14px</option><option>16px</option><option>18px</option><option>22px</option><option>26px</option><option>30px</option><option>36px</option><option>42px</option><option>48px</option><option>56px</option><option>64px</option></select></div>
+<div><label>Font weight</label><select id="ins_weight"><option value="">Keep current</option><option value="400">Regular</option><option value="500">Medium</option><option value="600">Semi Bold</option><option value="700">Bold</option><option value="800">Extra Bold</option></select></div>
+<div><label>Animation</label><select id="ins_animation"><option value="">Keep current</option><option value="none">None</option><option value="fade">Fade</option><option value="fade-up">Fade Up</option><option value="slide-left">Slide Left</option><option value="slide-right">Slide Right</option><option value="zoom-in">Zoom In</option><option value="flip">Flip</option><option value="bounce">Bounce</option></select></div>
+<div><label>Effect</label><select id="ins_effect"><option value="">Keep current</option><option value="none">None</option><option value="glow">Pink Glow</option><option value="shadow">Soft Shadow</option></select></div>
+<div><label>Transition speed</label><select id="ins_speed"><option value="0.6">Fast</option><option value="1">Normal</option><option value="1.5">Slow</option><option value="2">Very Slow</option></select></div>
+</div>
+<div class="editor-actions"><button type="button" id="applyElementEdit">Apply to Preview</button><button type="button" id="clearElementEdit">Clear Selection</button><span class="hint" id="inspectorStatus">Changes are saved when you Publish Live Website.</span></div>
+</div>
 <div class="editor-grid">
 <div class="editor-panel"><h2>Text &amp; Content</h2>
 <label>Homepage heading</label><input id="ed_hero_heading">
@@ -55,7 +71,7 @@
 <label>Photo animation</label><select id="ed_photo_animation"><option value="none">None</option><option value="fade">Fade</option><option value="zoom-in">Zoom In</option><option value="zoom-out">Zoom Out</option><option value="slide-left">Slide Left</option><option value="slide-right">Slide Right</option><option value="flip">Flip</option></select>
 <label>Section transition</label><select id="ed_section_transition"><option value="none">None</option><option value="fade">Fade</option><option value="slide-up">Slide Up</option><option value="zoom">Zoom</option></select>
 <label>Animation speed</label><select id="ed_animation_speed"><option value="0.6">Fast</option><option value="1">Normal</option><option value="1.5">Slow</option><option value="2">Very Slow</option></select>
-<label>Animation delay</label><select id="ed_animation_delay"><option value="0">No delay</option><option value="100">100 ms</option><option value="250">250 ms</option><option value="500">500 ms</option></select><label>Text font</label><select id="ed_font_family"><option value="inherit">Website default</option><option value="Georgia,serif">Elegant Serif</option><option value="Arial,sans-serif">Clean Sans</option><option value="Trebuchet MS,sans-serif">Modern Rounded</option></select><label>Heading size</label><select id="ed_heading_size"><option value="inherit">Default</option><option value="32px">32 px</option><option value="40px">40 px</option><option value="48px">48 px</option><option value="56px">56 px</option><option value="64px">64 px</option></select><label>Text effect</label><select id="ed_text_effect"><option value="none">None</option><option value="glow">Pink Glow</option><option value="shadow">Soft Shadow</option></select>
+<label>Animation delay</label><select id="ed_animation_delay"><option value="0">No delay</option><option value="100">100 ms</option><option value="250">250 ms</option><option value="500">500 ms</option></select><label>Text font</label><select id="ed_font_family"><option value="inherit">Website default</option><option value="Georgia,serif">Georgia — Elegant Serif</option><option value="Palatino Linotype,Book Antiqua,serif">Palatino — Classic</option><option value="Times New Roman,serif">Times New Roman</option><option value="Garamond,serif">Garamond — Luxury</option><option value="Baskerville,serif">Baskerville</option><option value="Arial,sans-serif">Arial — Clean</option><option value="Helvetica,sans-serif">Helvetica</option><option value="Verdana,sans-serif">Verdana</option><option value="Trebuchet MS,sans-serif">Trebuchet — Rounded</option><option value="Tahoma,sans-serif">Tahoma</option><option value="Roboto,Arial,sans-serif">Roboto</option><option value="Poppins,Arial,sans-serif">Poppins</option><option value="Montserrat,Arial,sans-serif">Montserrat</option><option value="Oswald,Arial,sans-serif">Oswald — Bold</option><option value="Impact,sans-serif">Impact — Strong</option><option value="Courier New,monospace">Courier New</option><option value="Brush Script MT,cursive">Brush Script — Script</option><option value="cursive">Cursive</option><option value="system-ui,sans-serif">System UI</option></select><label>Heading size</label><select id="ed_heading_size"><option value="inherit">Default</option><option value="32px">32 px</option><option value="40px">40 px</option><option value="48px">48 px</option><option value="56px">56 px</option><option value="64px">64 px</option></select><label>Text effect</label><select id="ed_text_effect"><option value="none">None</option><option value="glow">Pink Glow</option><option value="shadow">Soft Shadow</option></select>
 </div>
 <div class="editor-panel"><h2>Page Layout</h2><p class="hint">Hide or show sections on the selected page. You can also enter a section order below.</p><div id="layoutControls"></div><label>Section order (numbers separated by commas)</label><input id="ed_section_order" placeholder="1,2,3,4"><button type="button" id="refreshLayout">Load page sections</button></div>
 </div>
@@ -140,10 +156,51 @@ function applyEditorPreview(){
  if(d.section_visibility&&d.section_visibility[page])Object.entries(d.section_visibility[page]).forEach(([n,visible])=>{const s=doc.querySelectorAll('main > section')[Number(n)];if(s)s.hidden=!visible});
 
 }
+let selectedPreviewElement=null;
 function enableClickToEdit(){
- const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc||doc.__sdsEditorReady)return;doc.__sdsEditorReady=true;
- const page=document.getElementById('editorPage').value,map=previewSelectors[page]||{};
- Object.entries(map).forEach(([key,selector])=>{const el=doc.querySelector(selector);if(!el)return;el.style.cursor='text';el.title='Click to edit this text';el.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();el.contentEditable='true';el.focus();const field=document.getElementById(editorKeys[key]);el.addEventListener('blur',()=>{if(field)field.value=el.textContent;el.contentEditable='false'},{once:true})})});
+ const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc)return;
+ const page=document.getElementById('editorPage').value;
+ const candidates=doc.querySelectorAll('main h1,main h2,main h3,main p,main .lead,header img,.brand img,.hero-logo,main img,main video');
+ candidates.forEach((el,index)=>{
+  if(el.dataset.sdsTapBound==='1')return;el.dataset.sdsTapBound='1';
+  el.style.cursor='pointer';el.title='Tap to edit this item';
+  el.addEventListener('click',ev=>{
+   ev.preventDefault();ev.stopPropagation();
+   if(selectedPreviewElement)selectedPreviewElement.style.outline='';
+   selectedPreviewElement=el;el.style.outline='2px dashed #e8a0b8';el.style.outlineOffset='3px';
+   el.dataset.sdsEditId=page+'-'+el.tagName.toLowerCase()+'-'+index;
+   const isMedia=el.tagName==='IMG'||el.tagName==='VIDEO';
+   document.getElementById('inspectorTitle').textContent=(isMedia?'Editing '+el.tagName.toLowerCase():'Editing text')+' — '+el.tagName.toLowerCase();
+   document.getElementById('ins_text').value=isMedia?'':el.textContent.trim();
+   document.getElementById('ins_text').disabled=isMedia;
+   document.getElementById('ins_src').value=isMedia?(el.currentSrc||el.src||''):'';
+   document.getElementById('ins_src').disabled=!isMedia;
+   document.getElementById('ins_font').value=el.style.fontFamily||'';
+   document.getElementById('ins_color').value=/^#[0-9a-f]{6}$/i.test(el.style.color)?el.style.color:'#e8a0b8';
+   document.getElementById('ins_size').value=el.style.fontSize||'';
+   document.getElementById('ins_weight').value=el.style.fontWeight||'';
+   document.getElementById('ins_animation').value='';document.getElementById('ins_effect').value='';
+   document.getElementById('inspectorStatus').textContent='Selected. Change settings, then Apply to Preview.';
+  });
+ });
+}
+function collectElementEdits(){
+ const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc)return;
+ const page=document.getElementById('editorPage').value,edits={...(content.element_edits||{})};
+ doc.querySelectorAll('[data-sds-edit-id]').forEach(el=>{
+  const id=el.dataset.sdsEditId,media=el.tagName==='IMG'||el.tagName==='VIDEO';
+  const prior=edits[id]||{},style={...(prior.style||{})};
+  if(selectedPreviewElement===el){
+   if(!media)edits[id]={...prior,text:document.getElementById('ins_text').value,style};
+   else edits[id]={...prior,src:document.getElementById('ins_src').value,style};
+   const f=document.getElementById('ins_font').value,c=document.getElementById('ins_color').value,s=document.getElementById('ins_size').value,w=document.getElementById('ins_weight').value;
+   if(f)style.fontFamily=f;if(c)style.color=c;if(s)style.fontSize=s;if(w)style.fontWeight=w;
+   const effect=document.getElementById('ins_effect').value;if(effect==='glow')style.textShadow='0 0 18px '+c;else if(effect==='shadow')style.textShadow='0 4px 14px rgba(0,0,0,.55)';else if(effect==='none')style.textShadow='none';
+   const anim=document.getElementById('ins_animation').value;if(anim)style.animation=anim+' '+document.getElementById('ins_speed').value+'s ease both';
+   edits[id]={...(edits[id]||prior),style};
+  }
+ });
+ content.element_edits=edits;
 }
 document.getElementById('sitePreview').addEventListener('load',()=>{applyEditorPreview();enableClickToEdit();buildLayoutControls()});
 Object.values(editorKeys).forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',applyEditorPreview)});
@@ -153,6 +210,18 @@ function buildLayoutControls(){
  const sections=[...doc.querySelectorAll('main > section')];
  sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';const pageKey=document.getElementById('editorPage').value;const pageVisibility=(content.section_visibility&&content.section_visibility[pageKey])||{};cb.checked=pageVisibility[i]===undefined?!sec.hidden:!!pageVisibility[i];sec.hidden=!cb.checked;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked;content.section_visibility=d.section_visibility};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
 }
+document.getElementById('applyElementEdit').onclick=()=>{
+ if(!selectedPreviewElement){document.getElementById('inspectorStatus').textContent='First tap an item in the preview.';return}
+ const el=selectedPreviewElement,media=el.tagName==='IMG'||el.tagName==='VIDEO';
+ if(!media)el.textContent=document.getElementById('ins_text').value;
+ else{const url=document.getElementById('ins_src').value.trim();if(url){el.src=url;if(el.tagName==='VIDEO')el.load()}}
+ const f=document.getElementById('ins_font').value,c=document.getElementById('ins_color').value,s=document.getElementById('ins_size').value,w=document.getElementById('ins_weight').value;
+ if(f)el.style.fontFamily=f;if(c)el.style.color=c;if(s)el.style.fontSize=s;if(w)el.style.fontWeight=w;
+ const effect=document.getElementById('ins_effect').value;if(effect==='glow')el.style.textShadow='0 0 18px '+c;else if(effect==='shadow')el.style.textShadow='0 4px 14px rgba(0,0,0,.55)';else if(effect==='none')el.style.textShadow='none';
+ const anim=document.getElementById('ins_animation').value;if(anim){const names={fade:'sdsFade','fade-up':'sdsFadeUp','slide-left':'sdsSlideLeft','slide-right':'sdsSlideRight','zoom-in':'sdsZoomIn',flip:'sdsFlip',bounce:'sdsBounce'};el.style.animation=names[anim]+' '+document.getElementById('ins_speed').value+'s ease both'}
+ collectElementEdits();document.getElementById('inspectorStatus').textContent='Preview updated. Publish to make it live.';
+};
+document.getElementById('clearElementEdit').onclick=()=>{if(selectedPreviewElement)selectedPreviewElement.style.outline='';selectedPreviewElement=null;document.getElementById('inspectorTitle').textContent='Tap an item in the preview to edit it';document.getElementById('inspectorStatus').textContent='Selection cleared.'};
 document.getElementById('refreshLayout').onclick=buildLayoutControls;
 document.getElementById('uploadMedia').onclick=async()=>{
  const file=document.getElementById('ed_media_file').files[0],status=document.getElementById('uploadStatus');
