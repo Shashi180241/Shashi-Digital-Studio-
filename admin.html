@@ -183,6 +183,14 @@ function enableClickToEdit(){
    document.getElementById('inspectorStatus').textContent='Selected. Change settings, then Apply to Preview.';
   });
  });
+ const saved=content.element_edits||{};
+ candidates.forEach((el,index)=>{
+  const id=page+'-'+el.tagName.toLowerCase()+'-'+index,edit=saved[id];if(!edit)return;
+  el.dataset.sdsEditId=id;
+  if(typeof edit.text==='string'&&el.tagName!=='IMG'&&el.tagName!=='VIDEO')el.textContent=edit.text;
+  if(typeof edit.src==='string'&&edit.src&&(el.tagName==='IMG'||el.tagName==='VIDEO'))el.src=edit.src;
+  if(edit.style)Object.entries(edit.style).forEach(([key,value])=>{if(typeof value==='string')el.style[key]=value});
+ });
 }
 function collectElementEdits(){
  const frame=document.getElementById('sitePreview'),doc=frame.contentDocument;if(!doc)return;
