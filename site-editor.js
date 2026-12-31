@@ -13,9 +13,11 @@
    setText('main h1',c.portfolio_heading);
    setText('main .reveal > p.muted, main .lead, main .intro, main .page-intro',c.portfolio_intro);
   }else if(path.endsWith('/services-booking.html')||path.endsWith('services-booking.html')){
-   setText('main h1',c.services_heading);\n   setText('main .reveal > p.muted',c.services_intro);\n   setText('main .reveal > p.muted',c.services_intro);
+   setText('main h1',c.services_heading);
+   setText('main .reveal > p.muted',c.services_intro);\n   setText('main .reveal > p.muted',c.services_intro);\n   setText('main .reveal > p.muted',c.services_intro);
   }else if(path.endsWith('/contact.html')||path.endsWith('contact.html')){
-   setText('main h1',c.contact_heading);\n   setText('main .lead',c.contact_intro);
+   setText('main h1',c.contact_heading);
+   setText('main .lead',c.contact_intro);\n   setText('main .lead',c.contact_intro);
   }else if(path.endsWith('/about-founder.html')||path.endsWith('about-founder.html')){
    setText('main h1',c.owner_name);
    setText('main .hero .lead',c.owner_role);
