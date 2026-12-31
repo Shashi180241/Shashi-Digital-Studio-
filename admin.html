@@ -139,6 +139,8 @@ function applyEditorPreview(){
  const speed=Number(d.animation_speed||1),wait=(Number(d.animation_delay||0))+'ms';
  const animate=(selector,key)=>{if(!d[key]||!names[d[key]])return;doc.querySelectorAll(selector).forEach(el=>{el.style.animation='none';void el.offsetWidth;el.style.animation=names[d[key]]+' '+speed+'s ease '+wait+' both'})};
  animate('main h1,main h2,main h3,main .lead','text_animation');animate('main img','photo_animation');animate('main > section','section_transition');
+ const orderText=document.getElementById('ed_section_order').value.trim();if(orderText){const main=doc.querySelector('main'),sections=[...main.querySelectorAll(':scope > section')],order=orderText.split(',').map(x=>Number(x.trim())).filter(n=>Number.isInteger(n)&&n>0);const arranged=order.map(n=>sections[n-1]).filter(Boolean);sections.forEach(s=>{if(!arranged.includes(s))arranged.push(s)});arranged.forEach(s=>main.appendChild(s))}
+
  if(d.section_visibility&&d.section_visibility[page])Object.entries(d.section_visibility[page]).forEach(([n,visible])=>{const s=doc.querySelectorAll('main > section')[Number(n)];if(s)s.hidden=!visible});
 
 }
