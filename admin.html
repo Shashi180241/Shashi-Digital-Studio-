@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0b0b">
+<title>Admin Login | Shashi Digital Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0b0b;--panel:#171317;--pink:#e8a0b8;--muted:#b8b1a3}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,#291b23,var(--bg) 65%);color:#f5f0e6;font:16px Arial,sans-serif}
+main{width:min(440px,100%);padding:30px;background:var(--panel);border:1px solid #593342;border-radius:16px;box-shadow:0 20px 70px #0008}
+h1{margin:0 0 6px;color:var(--pink);font:32px Georgia,serif}p{color:var(--muted);line-height:1.5}
+label{display:block;margin:18px 0 7px;color:#e8dce1;font-size:13px}
+input{width:100%;padding:13px;border:1px solid #59414b;border-radius:8px;background:#0d0b0c;color:white;font:inherit}
+button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;background:var(--pink);color:#160d11;font-weight:700;font-size:15px;cursor:pointer}
+#status{min-height:24px;margin-top:15px;font-size:13px;color:var(--pink);overflow-wrap:anywhere}
+#panel{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top button{width:auto;margin:0;padding:9px 14px}.muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<section id="login">
+<h1>Shashi Digital Studio</h1>
+<p>Private owner dashboard</p>
+<form id="loginForm">
+<label for="email">Owner email</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<button type="submit">Sign in</button>
+</form>
+<div id="status" role="status"></div>
+<p class="muted">Owner access only. Your password is sent directly to Supabase Auth and is not stored in this page.</p>
+</section>
+<section id="panel">
+<div class="top"><h1>Dashboard</h1><button id="logout" type="button">Sign out</button></div>
+<p>Signed in successfully. Your private admin connection is active.</p>
+<p class="muted">Next setup step: create the bookings table and owner-only database policies before enabling booking management.</p>
+<div id="statusPanel" role="status"></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const client=supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+const login=document.getElementById('login'),panel=document.getElementById('panel'),status=document.getElementById('status');
+function showSession(session){login.style.display=session?'none':'block';panel.style.display=session?'block':'none';}
+client.auth.getSession().then(({data})=>showSession(data.session));
+client.auth.onAuthStateChange((_event,session)=>showSession(session));
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();status.textContent='Signing in…';
+ const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});
+ status.textContent=error?error.message:'';
+});
+document.getElementById('logout').addEventListener('click',async()=>{await client.auth.signOut();status.textContent='';});
+</script>
+</body>
+</html>
