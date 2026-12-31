@@ -56,7 +56,8 @@
   const applyAnim=(el,name)=>{if(el&&anims[name]){el.style.animation=anims[name]+' '+duration+'s ease '+delay+'ms both'}};
   if(c.text_animation)document.querySelectorAll('main h1,main h2,main h3,main .lead').forEach(el=>applyAnim(el,c.text_animation));
   if(c.photo_animation)document.querySelectorAll('main img').forEach(el=>applyAnim(el,c.photo_animation));
-  if(c.section_transition)document.querySelectorAll('main > section').forEach(el=>applyAnim(el,c.section_transition));
+  if(c.section_transition&&page!=='founder')document.querySelectorAll('main > section').forEach(el=>applyAnim(el,c.section_transition));
+  if(page==='founder'){const portrait=document.querySelector('main .profile > img');if(portrait){const glow=c.founder_photo_glow_color||'#e8a0b8',effect=c.founder_photo_effect||'glow';portrait.style.border='0';portrait.style.background='transparent';portrait.style.boxShadow=effect==='shadow'?'0 18px 42px rgba(0,0,0,.72)':effect==='glow'?'0 0 34px '+glow+',0 0 70px '+glow+'55':effect==='both'?'0 18px 42px rgba(0,0,0,.72),0 0 34px '+glow+',0 0 70px '+glow+'55':'none';portrait.style.filter='drop-shadow(0 8px 18px rgba(0,0,0,.48))'}}
   if(c.intro_video&&c.intro_mode&&c.intro_mode!=='off'&&is('home')){
    const key='sdsIntroPlayed:'+location.host;
    if(c.intro_mode!=='once'||!sessionStorage.getItem(key)){
