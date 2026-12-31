@@ -155,7 +155,7 @@ Object.values(editorKeys).forEach(id=>{const el=document.getElementById(id);if(e
 function buildLayoutControls(){
  const frame=document.getElementById('sitePreview'),doc=frame.contentDocument,host=document.getElementById('layoutControls');if(!doc||!host)return;host.replaceChildren();
  const sections=[...doc.querySelectorAll('main > section')];
- sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';cb.checked=visibility[i]===undefined?!sec.hidden:!!visibility[i];sec.hidden=!cb.checked;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked;content.section_visibility=d.section_visibility};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
+ sections.forEach((sec,i)=>{const label=document.createElement('label');label.style.display='flex';label.style.gap='8px';label.style.alignItems='center';const cb=document.createElement('input');cb.type='checkbox';const pageKey=document.getElementById('editorPage').value;const pageVisibility=(content.section_visibility&&content.section_visibility[pageKey])||{};cb.checked=pageVisibility[i]===undefined?!sec.hidden:!!pageVisibility[i];sec.hidden=!cb.checked;cb.style.width='auto';cb.onchange=()=>{sec.hidden=!cb.checked;const d=editorCollect();d.section_visibility=d.section_visibility||{};d.section_visibility[document.getElementById('editorPage').value]=d.section_visibility[document.getElementById('editorPage').value]||{};d.section_visibility[document.getElementById('editorPage').value][i]=cb.checked;content.section_visibility=d.section_visibility};label.append(cb,document.createTextNode('Section '+(i+1)+' — '+((sec.querySelector('h1,h2')||{}).textContent||'Content').trim().slice(0,55)));host.append(label)});
 }
 document.getElementById('refreshLayout').onclick=buildLayoutControls;
 document.getElementById('uploadMedia').onclick=async()=>{
@@ -176,8 +176,54 @@ document.getElementById('reloadEditorPreview').onclick=()=>{const e=document.get
 document.getElementById('saveDraft').onclick=async()=>{const d=editorCollect();const {error}=await client.from('site_content').upsert({id:1,content:{...content,_draft:d}},{onConflict:'id'});document.getElementById('editorStatus').textContent=error?'Draft save failed: '+error.message:'Draft saved privately. Publish when ready.'};
 document.getElementById('publishWebsite').onclick=async()=>{const d=editorCollect();delete d._draft;const order=(document.getElementById('ed_section_order').value||'').split(',').map(x=>Number(x.trim())).filter(x=>Number.isInteger(x)&&x>0);if(order.length)d.section_order={[document.getElementById('editorPage').value]:order};const {error}=await client.from('site_content').upsert({id:1,content:d},{onConflict:'id'});if(error){document.getElementById('editorStatus').textContent='Publish failed: '+error.message;return}content=d;document.getElementById('editorStatus').textContent='Published. The public website is updated.';const frame=document.getElementById('sitePreview');frame.src=frame.src.split('?')[0]+'?published='+Date.now()};
 
-function showSession(session){login.hidden=!!session;app.hidden=!session;if(session){loadContent().then(editorRead);loadBookings()}}
-client.auth.getSession().then(({data})=>showSession(data.session));client.auth.onAuthStateChange((_e,s)=>showSession(s));
-document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const s=document.getElementById('loginStatus');s.textContent='Signing in…';const {error}=await client.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});s.textContent=error?error.message:''});
-document.getElementById('logout').onclick=async()=>{await client.auth.signOut()};
+let activeSessionUser=null,sessionLoadToken=0;
+function showSession(session){
+ const signedIn=!!session;
+ login.hidden=signedIn;app.hidden=!signedIn;
+ if(!signedIn){activeSessionUser=null;sessionLoadToken++;return}
+ const userId=session.user&&session.user.id;
+ if(activeSessionUser===userId)return;
+ activeSessionUser=userId;
+ const token=++sessionLoadToken;
+ Promise.resolve().then(async()=>{
+  try{
+   await loadContent();
+   if(token!==sessionLoadToken)return;
+   editorRead();
+   await loadBookings();
+  }catch(err){
+   document.getElementById('notice').textContent='Dashboard loading error: '+(err&&err.message?err.message:'Please refresh the page.');
+  }
+ });
+}
+client.auth.getSession().then(({data,error})=>{
+ if(error){document.getElementById('loginStatus').textContent=error.message;return}
+ showSession(data.session);
+}).catch(err=>{document.getElementById('loginStatus').textContent='Session check failed: '+err.message});
+client.auth.onAuthStateChange((_event,session)=>{
+ // Defer all Supabase data requests until the auth callback has returned.
+ Promise.resolve().then(()=>showSession(session));
+});
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('loginStatus');
+ const button=e.currentTarget.querySelector('button[type="submit"]');
+ if(button.disabled)return;
+ button.disabled=true;status.textContent='Signing in…';
+ try{
+  const {data,error}=await client.auth.signInWithPassword({
+   email:document.getElementById('email').value.trim(),
+   password:document.getElementById('password').value
+  });
+  if(error)throw error;
+  status.textContent='Login successful. Opening dashboard…';
+  showSession(data.session);
+ }catch(err){
+  status.textContent=err&&err.message?err.message:'Login failed. Please try again.';
+ }finally{button.disabled=false}
+});
+document.getElementById('logout').onclick=async()=>{
+ const {error}=await client.auth.signOut();
+ if(error)document.getElementById('notice').textContent='Sign out failed: '+error.message;
+};
 </script></body></html>
