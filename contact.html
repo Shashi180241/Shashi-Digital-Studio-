@@ -72,6 +72,10 @@ section{padding:60px 0}
 }
 .page-title{font-family:Georgia,serif;font-weight:400;line-height:1.2;font-size:clamp(30px,4vw,48px);color:var(--gold);margin:0 0 22px}
 </style>
+
+/* Responsive mobile navigation */
+@media(max-width:760px){header .nav{position:relative;display:flex;flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important;padding:10px 0!important}.brand{max-width:calc(100% - 58px)}.brand span{font-size:12px!important;letter-spacing:1px!important}.mobile-nav-toggle{display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--pink,#c9a45c);background:#151515;color:var(--pink,#c9a45c);font-size:23px;border-radius:6px;cursor:pointer}.nav nav{display:none!important;flex:0 0 100%;width:100%;padding:12px 0 8px;flex-direction:column!important;gap:0!important}.nav nav.mobile-nav-open{display:flex!important}.nav nav a{display:block;padding:11px 8px;border-top:1px solid rgba(255,255,255,.08);font-size:12px!important}}
+@media(min-width:761px){.mobile-nav-toggle{display:none!important}}
 </head>
 <body>
 
@@ -207,6 +211,10 @@ try{
  jobs.forEach(([el,name])=>{el.dataset.sdsAnim=name;observer.observe(el)});
 }catch(err){console.warn('Studio animation settings unavailable',err)}
 })();
+</script>
+
+<script id="sds-mobile-navigation">
+(function(){function setup(){document.querySelectorAll('header .nav').forEach(function(bar){var nav=bar.querySelector('nav');if(!nav||bar.querySelector('.mobile-nav-toggle'))return;var btn=document.createElement('button');btn.type='button';btn.className='mobile-nav-toggle';btn.setAttribute('aria-label','Open navigation menu');btn.setAttribute('aria-expanded','false');btn.innerHTML='☰';btn.addEventListener('click',function(){var open=nav.classList.toggle('mobile-nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');btn.innerHTML=open?'×':'☰'});bar.insertBefore(btn,nav)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();})();
 </script>
 </body>
 </html>
