@@ -112,7 +112,13 @@ text-align:center;
 padding:70px 0;
 background:radial-gradient(ellipse at center,#291b23 0%,#0b0b0b 65%);
 }
-.home-hero{min-height:100vh;overflow:hidden}
+.home-hero{min-height:100vh;overflow:hidden;position:relative;background:linear-gradient(180deg,rgba(5,5,5,.58),rgba(5,5,5,.9)),url('wedding-family-portrait.webp') center/cover no-repeat,radial-gradient(ellipse at center,#291b23 0%,#0b0b0b 65%)}
+.home-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.76),rgba(5,5,5,.28),rgba(5,5,5,.76));pointer-events:none}
+.home-hero .hero-content{position:relative;z-index:1;padding:55px 24px;border:1px solid rgba(232,160,184,.28);background:rgba(8,8,8,.38);backdrop-filter:blur(5px);max-width:850px}
+.home-hero .hero-logo{filter:drop-shadow(0 12px 30px #000)}
+.home-hero .eyebrow{letter-spacing:5px}
+.home-hero h1{text-shadow:0 5px 28px #000}
+@media(max-width:760px){.home-hero .hero-content{padding:36px 16px;background:rgba(8,8,8,.48)} }
 .hero-content{transition:opacity .18s linear,transform .18s linear}
 .hero-logo{
 display:block;
@@ -596,6 +602,10 @@ const progress=document.getElementById('progress');
 const skip=document.getElementById('skip');
 
 const cinemaSlides=[
+  ['bride-candid.webp','WEDDING & CANDID MOMENTS'],
+  ['couple-portrait.webp','TIMELESS COUPLE PORTRAITS'],
+  ['baby-portrait.webp','LITTLE MOMENTS. BIG MEMORIES.'],
+  ['birthday-family.webp','CELEBRATING EVERY MILESTONE'],
   ['shashi-photographer.webp','MEET THE PHOTOGRAPHER']
 ];
 let introTimers=[];
@@ -614,8 +624,15 @@ window.addEventListener('load',()=>{
     endIntro();
     return;
   }
-  const logoDuration=2400;
-  const photoDuration=1120;
+  try{
+    if(sessionStorage.getItem('sdsIntroSeen')==='yes'){
+      endIntro();
+      return;
+    }
+    sessionStorage.setItem('sdsIntroSeen','yes');
+  }catch(e){}
+  const logoDuration=1800;
+  const photoDuration=680;
   introLater(()=>{
     if(introEnded)return;
     logoStage.style.display='none';
@@ -643,7 +660,7 @@ window.addEventListener('load',()=>{
           photoStage.style.opacity='0';
           finalScreen.classList.add('show');
           progress.style.width='100%';
-          introLater(endIntro,2700);
+          introLater(endIntro,1900);
         },photoDuration);
       },180);
     };
