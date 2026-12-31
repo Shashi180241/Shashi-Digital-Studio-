@@ -196,13 +196,17 @@ function showSession(session){
   }
  });
 }
+let authEventReceived=false;
 client.auth.getSession().then(({data,error})=>{
  if(error){document.getElementById('loginStatus').textContent=error.message;return}
- showSession(data.session);
+ // Do not let a delayed initial session check overwrite a newer sign-in event.
+ if(!authEventReceived) showSession(data.session);
 }).catch(err=>{document.getElementById('loginStatus').textContent='Session check failed: '+err.message});
-client.auth.onAuthStateChange((_event,session)=>{
- // Defer all Supabase data requests until the auth callback has returned.
- Promise.resolve().then(()=>showSession(session));
+client.auth.onAuthStateChange((event,session)=>{
+ authEventReceived=true;
+ // A null INITIAL_SESSION must not undo a sign-in already completed in this page.
+ if(session){Promise.resolve().then(()=>showSession(session));}
+ else if(event==='SIGNED_OUT'){Promise.resolve().then(()=>showSession(null));}
 });
 document.getElementById('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
