@@ -45,8 +45,8 @@
   const heading=document.querySelector('main h1');
   if(heading&&c.heading_size&&c.heading_size!=='inherit')heading.style.fontSize='clamp(30px,'+c.heading_size+',72px)';
   if(c.font_family&&c.font_family!=='inherit')document.body.style.fontFamily=c.font_family;
-  if(heading&&c.text_effect==='glow')heading.style.textShadow='0 0 18px '+(c.accent_color||'#e8a0b8');
-  if(heading&&c.text_effect==='shadow')heading.style.textShadow='0 5px 18px rgba(0,0,0,.55)';
+  if(is('home')&&heading&&c.text_effect==='glow')heading.style.textShadow='0 0 18px '+(c.accent_color||'#e8a0b8');
+  if(is('home')&&heading&&c.text_effect==='shadow')heading.style.textShadow='0 5px 18px rgba(0,0,0,.55)';
   const page=is('home')?'home':is('portfolio')?'portfolio':is('services-booking')?'services':is('contact')?'contact':is('about-founder')?'founder':'';
   const sections=[...document.querySelectorAll('main > section')];
   if(page&&c.section_visibility&&c.section_visibility[page])Object.entries(c.section_visibility[page]).forEach(([i,visible])=>{if(sections[Number(i)])sections[Number(i)].hidden=!visible});
@@ -54,8 +54,30 @@
   const anims={fade:'sdsFade', 'fade-up':'sdsFadeUp','slide-left':'sdsSlideLeft','slide-right':'sdsSlideRight',zoom:'sdsZoom',bounce:'sdsBounce',typewriter:'sdsTypewriter','letter-by-letter':'sdsLetterReveal','rotate-in':'sdsRotateIn','blur-in':'sdsBlurIn',elastic:'sdsElastic','zoom-in':'sdsZoomIn','zoom-out':'sdsZoomOut',flip:'sdsFlip','slide-up':'sdsSectionUp'};
   const duration=Math.max(.2,Math.min(5,Number(c.animation_speed||1))),delay=Math.max(0,Math.min(5000,Number(c.animation_delay||0)));
   const applyAnim=(el,name)=>{if(el&&anims[name]){el.style.animation=anims[name]+' '+duration+'s ease '+delay+'ms both'}};
-  if(c.text_animation)document.querySelectorAll('main h1,main h2,main h3,main .lead').forEach(el=>applyAnim(el,c.text_animation));
-  if(c.photo_animation)document.querySelectorAll('main img').forEach(el=>applyAnim(el,c.photo_animation));
+  if(is('home')){
+   // Home page only: animate the Meet the Photographer name and its adjacent portrait.
+   const about=document.querySelector('main .wrap.two');
+   const name=about&&about.querySelector('h3');
+   const portrait=about&&about.querySelector('img.portrait');
+   if(name&&portrait&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const style=document.createElement('style');
+    style.textContent='@keyframes sdsHomeFromLeft{from{opacity:0;transform:translateX(-72px)}to{opacity:1;transform:translateX(0)}}@keyframes sdsHomeFromRight{from{opacity:0;transform:translateX(72px)}to{opacity:1;transform:translateX(0)}}';
+    document.head.appendChild(style);
+    let direction='down',lastY=window.scrollY;
+    window.addEventListener('scroll',()=>{const y=window.scrollY;direction=y<lastY?'up':'down';lastY=y},{passive:true});
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+     const el=entry.target;
+     if(entry.isIntersecting){
+      el.style.animation='none';void el.offsetWidth;
+      const fromLeft=(el===portrait)?direction==='down':direction==='up';
+      el.style.animation=(fromLeft?'sdsHomeFromLeft':'sdsHomeFromRight')+' '+duration+'s cubic-bezier(.2,.7,.25,1) '+delay+'ms both';
+     }else{
+      el.style.animation='none';el.style.opacity='0';el.style.transform=direction==='down'?'translateX('+(el===portrait?'-72px':'72px')+')':'translateX('+(el===portrait?'72px':'-72px')+')';
+     }
+    }),{threshold:.22});
+    [name,portrait].forEach(el=>{el.style.opacity='0';observer.observe(el)});
+   }
+  }
   if(c.section_transition&&page!=='founder')document.querySelectorAll('main > section').forEach(el=>applyAnim(el,c.section_transition));
   if(page==='founder'){const portrait=document.querySelector('main .profile > img');if(portrait){const glow=c.founder_photo_glow_color||'#e8a0b8',effect=c.founder_photo_effect||'glow';portrait.style.border='0';portrait.style.background='transparent';portrait.style.boxShadow=effect==='shadow'?'0 18px 42px rgba(0,0,0,.72)':effect==='glow'?'0 0 34px '+glow+',0 0 70px '+glow+'55':effect==='both'?'0 18px 42px rgba(0,0,0,.72),0 0 34px '+glow+',0 0 70px '+glow+'55':'none';portrait.style.filter='drop-shadow(0 8px 18px rgba(0,0,0,.48))'}}
   if(c.intro_video&&c.intro_mode&&c.intro_mode!=='off'&&is('home')){
