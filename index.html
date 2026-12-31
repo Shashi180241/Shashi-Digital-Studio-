@@ -497,5 +497,48 @@ nav a:hover:after,nav a.active:after{right:0}
 @media(prefers-reduced-motion:reduce){.home-hero:after,.home-hero .hero-content,.home-hero .hero-logo,.home-hero .eyebrow,.home-hero h1,.home-hero .lead,.scroll-hint{animation:none!important}.portrait,.btn,.next-page-button,.float-actions a,nav a:after{transition:none!important}}
 </style>
 
+
+<!-- Minimal logo reveal intro: one studio logo, no video or slideshow -->
+<div id="sds-logo-reveal-intro" role="dialog" aria-label="Shashi Digital Studio introduction" aria-modal="true">
+  <div class="sds-intro-inner">
+    <img src="shashi-digital-studio-logo.png" alt="Shashi Digital Studio logo">
+    <span class="sds-intro-rule"></span>
+    <p>SHASHI DIGITAL STUDIO</p>
+    <small>EVERY MOMENT. FOREVER.</small>
+  </div>
+  <button type="button" id="sds-intro-skip" aria-label="Skip introduction">SKIP</button>
+</div>
+<style id="sds-logo-reveal-style">
+#sds-logo-reveal-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse at center,#21151c 0%,#090909 68%);opacity:1;visibility:visible;transition:opacity .75s ease,visibility .75s ease}
+#sds-logo-reveal-intro.sds-intro-out{opacity:0;visibility:hidden;pointer-events:none}
+.sds-intro-inner{width:min(82vw,420px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.sds-intro-inner img{display:block;width:min(62vw,270px);max-height:250px;object-fit:contain;opacity:0;transform:scale(.78);filter:drop-shadow(0 12px 32px rgba(232,160,184,.16));animation:sdsRevealLogo 1.05s cubic-bezier(.2,.75,.25,1) .12s forwards}
+.sds-intro-rule{display:block;width:0;height:1px;margin:22px 0 16px;background:var(--pink,#e8a0b8);box-shadow:0 0 12px rgba(232,160,184,.5);animation:sdsRevealRule .7s ease .8s forwards}
+.sds-intro-inner p{margin:0;color:#f5f0e6;font-family:Georgia,serif;font-size:clamp(13px,3vw,17px);letter-spacing:clamp(3px,1vw,6px);opacity:0;transform:translateY(9px);animation:sdsRevealText .65s ease 1.05s forwards}
+.sds-intro-inner small{margin-top:9px;color:var(--pink,#e8a0b8);font-size:9px;letter-spacing:3px;opacity:0;animation:sdsRevealText .65s ease 1.3s forwards}
+#sds-intro-skip{position:absolute;right:22px;bottom:22px;padding:9px 13px;border:1px solid rgba(232,160,184,.5);background:transparent;color:#f5f0e6;font-size:10px;letter-spacing:2px;cursor:pointer}
+@keyframes sdsRevealLogo{to{opacity:1;transform:scale(1)}}
+@keyframes sdsRevealRule{to{width:min(180px,42vw)}}
+@keyframes sdsRevealText{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#sds-logo-reveal-intro{transition:none}.sds-intro-inner img,.sds-intro-rule,.sds-intro-inner p,.sds-intro-inner small{animation:none!important;opacity:1!important;transform:none!important}.sds-intro-rule{width:150px}}
+</style>
+<script id="sds-logo-reveal-controller">
+(function(){
+ const intro=document.getElementById('sds-logo-reveal-intro');
+ if(!intro)return;
+ document.body.style.overflow='hidden';
+ let closed=false;
+ function closeIntro(){
+  if(closed)return;closed=true;
+  intro.classList.add('sds-intro-out');
+  document.body.style.overflow='';
+  window.setTimeout(function(){intro.remove()},850);
+ }
+ document.getElementById('sds-intro-skip').addEventListener('click',closeIntro);
+ window.setTimeout(closeIntro,2600);
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)window.setTimeout(closeIntro,900);
+})();
+</script>
+
 </body>
 </html>
