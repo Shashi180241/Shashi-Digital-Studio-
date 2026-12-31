@@ -39,7 +39,7 @@
     const edit=c.element_edits[pageKey+'-'+el.tagName.toLowerCase()+'-'+index];if(!edit)return;
     if(typeof edit.text==='string'&&el.tagName!=='IMG'&&el.tagName!=='VIDEO')el.textContent=edit.text;
     if(typeof edit.src==='string'&&edit.src.trim()&&(el.tagName==='IMG'||el.tagName==='VIDEO')){el.src=edit.src;if(el.tagName==='VIDEO')el.load()}
-    if(edit.style&&typeof edit.style==='object')Object.entries(edit.style).forEach(([key,value])=>{if(typeof value==='string')el.style[key]=value});
+    if(edit.style&&typeof edit.style==='object')Object.entries(edit.style).forEach(([key,value])=>{if(typeof value==='string'&&!(pageKey==='founder'&&(key==='animation'||key==='animationName'||key==='transition')))el.style[key]=value});
    });
   }
   const heading=document.querySelector('main h1');
